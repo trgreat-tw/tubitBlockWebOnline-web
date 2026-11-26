@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /competition/_inspect/
+Disallow: /competition-data/backups/
+Disallow: /makerlab-data/
+Disallow: /makerlab-tw/src/
+Disallow: /makerlab-tw/node_modules/
+Disallow: /makerlab-tw/docs/
+Disallow: /makerlab-tw/scripts/
+Disallow: /*backup*
+Disallow: /*.bak*
+Disallow: /*.tgz$
+Disallow: /*.sqlite3$
+Disallow: /*.log$
+Disallow: /*.map$
+
+Sitemap: https://tubitblock.trgreat.com/sitemap.xml

@@ -2,12 +2,8 @@
     "updater": {
         "default": {
             "provider": "github",
-            "repo": "tubitblockcc/external-resources-v3"
-        },
-        "cn": {
-            "provider": "gitee",
-            "repo": "tubitblockcc/external-resources-v3"
+            "repo": "trgreat-tw/tubitblock-ext"
         }
     },
-    "version": "1.0.0"
+    "version": "2.20.5"
 }

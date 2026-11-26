@@ -20,7 +20,7 @@ const ultrasonic = formatMessage => ({
     library: 'lib',
     official: true,
     tags: ['sensor'],
-    helpLink: 'https://wiki.tubitblock.cc'
+    helpLink: 'https://wiki.openblock.cc'
 });
 
 module.exports = ultrasonic;

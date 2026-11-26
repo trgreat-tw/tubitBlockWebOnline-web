@@ -3,11 +3,10 @@
 /* eslint-disable require-jsdoc */
 function registerToolboxs () {
     return `
-<category name="%{BKY_EITGHTTIMESEIGHTMATIRXDISPLAY_CATEGORY}" id="EITGHTTIMESEIGHTMATIRXDISPLAY_CATEGORY" colour="#CE0000" secondaryColour="#AE0000" iconURI="../external-resources/extensions/eitghtTimesEightMatirxDisplay/assets/eitghtTimesEightMatirxDisplay.png">
-    <block type="eitghtTimesEightMatirxDisplay_init" id="eitghtTimesEightMatirxDisplay_init">
-        <field name="CS">2</field>
-    </block>
+<category name="%{BKY_EITGHTTIMESEIGHTMATIRXDISPLAY_CATEGORY}" id="EITGHTTIMESEIGHTMATIRXDISPLAY_CATEGORY" colour="#CE0000" secondaryColour="#AE0000">
+    <block type="eitghtTimesEightMatirxDisplay_init" id="eitghtTimesEightMatirxDisplay_init"></block>
     <sep gap="36"/>
+    <block type="eitghtTimesEightMatirxDisplay_drawPattern" id="eitghtTimesEightMatirxDisplay_drawPattern"></block>
     <block type="eitghtTimesEightMatirxDisplay_drawPixel" id="eitghtTimesEightMatirxDisplay_drawPixel">
         <value name="X">
             <shadow type="math_whole_number">

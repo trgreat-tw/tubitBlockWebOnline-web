@@ -18,7 +18,7 @@ const apds9960 = formatMessage => ({
     library: 'lib',
     official: true,
     tags: ['sensor'],
-    helpLink: 'https://wiki.tubitblock.cc'
+    helpLink: 'https://wiki.openblock.cc'
 });
 
 module.exports = apds9960;

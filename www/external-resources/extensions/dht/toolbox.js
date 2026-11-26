@@ -3,7 +3,7 @@
 /* eslint-disable require-jsdoc */
 function registerToolboxs () {
     return `
-<category name="%{BKY_DHT_CATEGORY}" id="DHT_CATEGORY" colour="#42CCFF" secondaryColour="#00BFFF" iconURI="../external-resources/extensions/dht/assets/dht.png">
+<category name="%{BKY_DHT_CATEGORY}" id="DHT_CATEGORY" colour="#42CCFF" secondaryColour="#00BFFF">
     <block type="dht_init" id="dht_init">
         <value name="NO">
             <shadow type="math_whole_number">
@@ -20,6 +20,13 @@ function registerToolboxs () {
         </value>
     </block>
     <block type="dht_readTemperature" id="dht_readTemperature">
+        <value name="NO">
+            <shadow type="math_whole_number">
+                <field name="NUM">1</field>
+            </shadow>
+        </value>
+    </block>
+    <block type="dht_readStatus" id="dht_readStatus">
         <value name="NO">
             <shadow type="math_whole_number">
                 <field name="NUM">1</field>

@@ -179,16 +179,27 @@ window.Esp32WebFlasher = class {
             throw e;
         } finally {
             // ===== 階段 4：恢復一般模式 =====
+            // 關鍵：無論成功或失敗，都必須先斷開 esptool transport，
+            // 否則 transport 仍持有 port 的讀寫鎖，導致後續 reconnect() 報
+            // "InvalidStateError: The port is already open"。
+            if (esploader && esploader.transport) {
+                try { await esploader.transport.disconnect(); } catch (e) { /* 已斷，忽略 */ }
+            }
+
             if (this.manager) {
                 this.manager.disableFlashingMode();
             }
             // 重新開啟序列埠，讓下次上傳無需按 F5
             try {
-                await new Promise(r => setTimeout(r, 300));
-                await this.manager.open(115200);
-                this.log("[ESP32] 序列埠已恢復，可直接再次上傳。");
+                await new Promise(r => setTimeout(r, 500));
+                const ok = await this.manager.reconnect(115200);
+                if (ok) {
+                    this.log("[ESP32] 序列埠已恢復，可直接再次上傳。");
+                } else {
+                    this.log("[ESP32] 序列埠未自動重開（下次連線時會重新請求）。");
+                }
             } catch (reopenErr) {
-                this.log("[ESP32] 序列埠未自動重開（下次上傳時會重新請求）。");
+                this.log("[ESP32] 序列埠恢復失敗（下次連線時會重新請求）。");
             }
             this.log("[ESP32] 燒錄流程結束。");
         }

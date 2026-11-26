@@ -1,0 +1,16 @@
+{
+  "scope": "Web-only test, pending physical sensor validation",
+  "adapter": "TuDHT 0.1.0-webtest.1",
+  "selection": "Compile-time ARDUINO_ARCH_ESP32 or ESP32 macros, not board-name heuristics",
+  "esp32": {
+    "library": "DHTesp",
+    "version": "1.19",
+    "commit": "b27100ac25cfc02244eaaa0f6b8ee8a225b37896",
+    "vendorSourceModified": false,
+    "models": {"11": "DHTesp::DHT11", "21": "DHTesp::DHT22 wire format", "22": "DHTesp::DHT22"}
+  },
+  "otherArduino": "Existing Adafruit DHT 1.4.7-webtest.1 retained",
+  "coreChanged": false,
+  "githubPublished": false,
+  "hardwareValidated": false
+}

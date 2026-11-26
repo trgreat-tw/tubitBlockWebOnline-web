@@ -17,7 +17,7 @@ const openai = formatMessage => ({
     translations: 'translations.js',
     official: true,
     tags: ['other'],
-    helpLink: 'https://wiki.tubitblock.cc'
+    helpLink: 'https://wiki.openblock.cc'
 });
 
 module.exports = openai;

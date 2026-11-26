@@ -20,7 +20,7 @@ const cooperativeScheduler = formatMessage => ({
     library: 'lib',
     official: true,
     tags: ['other'],
-    helpLink: 'https://wiki.tubitblock.cc'
+    helpLink: 'https://wiki.openblock.cc'
 });
 
 module.exports = cooperativeScheduler;

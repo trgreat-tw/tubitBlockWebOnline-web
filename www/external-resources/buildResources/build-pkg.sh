@@ -27,9 +27,9 @@ echo $EXCLUDES
 eval rsync -av $EXCLUDES "$SOURCE_DIR/" "$BUILD_DIR/"
 
 pkgbuild --root ./dist/pkg/ \
-         --identifier tubitblock.cc.tubitblock-external-resource \
+         --identifier openblock.cc.openblock-external-resource \
          --version $VERSION \
-         --install-location /Library/TUbitBlockExternalResources \
+         --install-location /Library/OpenBlockExternalResources \
          --ownership recommended \
          --scripts buildResources/mac-scripts \
-         ./dist/TUbitBlock-External-Resources-v$VERSION.pkg
+         ./dist/OpenBlock-External-Resources-v$VERSION.pkg

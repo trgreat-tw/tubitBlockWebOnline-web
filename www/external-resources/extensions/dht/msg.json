@@ -9,5 +9,7 @@
   "INIT_GUARD_OLED_REQUIRED": "First add an OLED display block and put the drawing blocks inside it, or place a clear/update display block before them.",
   "INIT_GUARD_PIN_SUFFIX": "pin %1",
   "INIT_GUARD_INVALID_ID": "Enter a non-negative whole-number module ID.",
-  "INIT_GUARD_LABEL_DHT": "DHT Sensor"
+  "INIT_GUARD_LABEL_DHT": "DHT Sensor",
+  "DHT_READ_STATUS": "%1 dht read status",
+  "DHT_READ_STATUS_TIP": "Last acquisition result. ESP32 uses DHTesp (OK, TIMEOUT or CHECKSUM_FAILED). Read temperature/humidity before checking status."
 }

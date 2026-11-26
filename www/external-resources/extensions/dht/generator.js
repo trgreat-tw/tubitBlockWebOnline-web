@@ -316,8 +316,8 @@ function registerGenerators (Blockly) {
         const pin = block.getFieldValue('PIN');
         const model = this.getFieldValue('MODEL');
 
-        Blockly.Arduino.includes_.dht_init = `#include <DHT.h>`;
-        Blockly.Arduino.definitions_[`dht_init_${no}`] = `DHT dht_${no}(${pin}, ${model});`;
+        Blockly.Arduino.includes_.dht_init = `#include <TuDHT.h>`;
+        Blockly.Arduino.definitions_[`dht_init_${no}`] = `TuDHT dht_${no}(${pin}, ${model});`;
         Blockly.Arduino.setups_[`dht_init_${no}`] = `dht_${no}.begin();`;
         return '';
     };
@@ -331,6 +331,11 @@ function registerGenerators (Blockly) {
         const no = Blockly.Arduino.valueToCode(block, 'NO', Blockly.Arduino.ORDER_ATOMIC);
         const unit = this.getFieldValue('UNIT');
         return [`dht_${no}.readTemperature(${unit})`, Blockly.Arduino.ORDER_ATOMIC];
+    };
+
+    Blockly.Arduino.dht_readStatus = function (block) {
+        const no = Blockly.Arduino.valueToCode(block, 'NO', Blockly.Arduino.ORDER_ATOMIC);
+        return [`dht_${no}.getReadStatusText()`, Blockly.Arduino.ORDER_ATOMIC];
     };
 
     // BEGIN TUBIT INIT GUARD WRAPPERS
@@ -352,6 +357,15 @@ function registerGenerators (Blockly) {
                 "initTypes": [
                     "dht_init"
                 ],
+                "kind": "sensor",
+                "labelKey": "INIT_GUARD_LABEL_DHT",
+                "label": "DHT 傳感器",
+                "idInput": "NO"
+            }
+        ],
+        "dht_readStatus": [
+            {
+                "initTypes": ["dht_init"],
                 "kind": "sensor",
                 "labelKey": "INIT_GUARD_LABEL_DHT",
                 "label": "DHT 傳感器",
@@ -389,7 +403,7 @@ function registerGenerators (Blockly) {
         };
     });
 // END TUBIT INIT GUARD WRAPPERS
-    return Blockly;
+return Blockly;
 }
 
 exports = registerGenerators;

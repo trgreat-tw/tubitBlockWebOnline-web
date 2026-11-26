@@ -3,13 +3,35 @@
 /* eslint-disable require-jsdoc */
 function registerToolboxs () {
     return `
-<category name="%{BKY_TUBITV2PPGUN_CATEGORY}" id="TUBITV2PPGUN_CATEGORY" colour="#348feb" secondaryColour="#348feb" iconURI="../external-resources/extensions/TUBITV2_PPGUN/assets/ppgun.png">
+<category name="%{BKY_TUBITV2PPGUN_CATEGORY}" id="TUBITV2PPGUN_CATEGORY" colour="#348feb" secondaryColour="#348feb">
 
     <block type="tubitv2ppgun_init" id="tubitv2ppgun_init">
     </block>
 
+    <sep gap="36"/>
+    <label text="%{BKY_PPGUN_LAUNCH_CONTROL}" />
+
     <block type="tubitv2ppgun_launch" id="tubitv2ppgun_launch">
     </block>    
+
+    <block type="tubitv2ppgun_launchangle" id="tubitv2ppgun_launchangle">
+        <value name="DEG">
+        <shadow type="math_number">
+            <field name="NUM">0</field>
+        </shadow>
+        </value>
+    </block>
+
+    <block type="tubitv2ppgun_changetocring" id="tubitv2ppgun_changetocring">
+    </block>
+
+    <block type="tubitv2ppgun_changetocringangle" id="tubitv2ppgun_changetocringangle">
+        <value name="DEG">
+        <shadow type="math_number">
+            <field name="NUM">0</field>
+        </shadow>
+        </value>
+    </block>
 
     
     <sep gap="36"/>

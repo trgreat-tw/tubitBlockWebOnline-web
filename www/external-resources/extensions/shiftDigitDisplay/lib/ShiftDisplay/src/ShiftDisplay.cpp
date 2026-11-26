@@ -104,7 +104,7 @@ void ShiftDisplay::modifyBuffer(int index, byte code) {
 	_buffer[index] = _displayType ? code : ~code;
 }
 
-void ShiftDisplay::modifyBuffer(int beginIndex, int size, byte codes[]) {
+void ShiftDisplay::modifyBuffer(int beginIndex, int size, const byte codes[]) {
 	for (int i = 0; i < size; i++)
 		_buffer[i+beginIndex] = _displayType ? codes[i] : ~codes[i];
 }

@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TubitBlock Arduino IDE｜線上 C/C++ 編譯與燒錄</title>
+  <meta name="description" content="TubitBlock Arduino IDE 提供線上 Arduino C/C++ 編輯、多檔案專案、控制板核心選擇、雲端編譯、USB 燒錄與序列埠輸出監控。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#4d97ff">
+  <link rel="canonical" href="https://tubitblock.trgreat.com/arduino-ide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="TubitBlock">
+  <meta property="og:title" content="TubitBlock Arduino IDE">
+  <meta property="og:description" content="在瀏覽器編輯 Arduino C/C++，並使用 TubitBlock 線上編譯、USB 燒錄與序列埠監控。">
+  <meta property="og:url" content="https://tubitblock.trgreat.com/arduino-ide.html">
+  <meta property="og:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
+  <meta property="og:image:alt" content="TubitBlock Logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TubitBlock Arduino IDE">
+  <meta name="twitter:description" content="線上 Arduino C/C++ 編輯、編譯、USB 燒錄與序列埠監控。">
+  <meta name="twitter:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --line: #d7dee8;
+      --text: #172033;
+      --muted: #667085;
+      --primary: #0f6bcb;
+      --primary-dark: #0a4d93;
+      --ok: #0a7f45;
+      --warn: #a15c00;
+      --bad: #b42318;
+      --code-bg: #111827;
+      --code-text: #d1fae5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    header {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #2f80e7;
+      background: #4c97ff;
+      color: #fff;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 42px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .header-button {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .header-button:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    main {
+      height: calc(100vh - 56px);
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) 360px;
+      gap: 0;
+    }
+
+    .editor-wrap {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+    }
+
+    .toolbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+      flex-wrap: wrap;
+    }
+
+    .file-tabs {
+      min-height: 38px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 6px 10px 0;
+      border-bottom: 1px solid #2b3442;
+      background: #151b24;
+      overflow: visible;
+    }
+
+    #fileTabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 0;
+      flex: 0 1 auto;
+      overflow-x: auto;
+    }
+
+    .file-tab {
+      position: relative;
+      height: 32px;
+      max-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid #303a49;
+      border-bottom: 0;
+      border-radius: 7px 7px 0 0;
+      background: #202733;
+      color: #cbd5e1;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .file-tab.active {
+      background: var(--code-bg);
+      color: #fff;
+      border-color: #4b5563;
+    }
+
+    .file-tab-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-tab-close {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .file-tab-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .tab-actions {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .tab-add {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-color: #303a49;
+      background: #202733;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .file-menu {
+      position: absolute;
+      left: 0;
+      top: 36px;
+      z-index: 20;
+      min-width: 150px;
+      display: none;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    .file-menu.open { display: grid; gap: 4px; }
+
+    .file-menu button {
+      width: 100%;
+      justify-content: flex-start;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font-weight: 650;
+    }
+
+    .file-menu button:hover {
+      background: #eef4ff;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    select, button {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    select {
+      min-width: 240px;
+      padding: 0 32px 0 10px;
+    }
+
+    button {
+      padding: 0 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.primary,
+    .primary-link {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.primary:hover,
+    .primary-link:hover { background: var(--primary-dark); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 260px;
+      padding: 16px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font: 14px/1.55 Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+      tab-size: 2;
+    }
+
+    .CodeMirror {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+      font: 14px/1.55 Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+      background: var(--code-bg);
+    }
+
+    .CodeMirror pre.CodeMirror-line,
+    .CodeMirror pre.CodeMirror-line-like {
+      padding: 0 16px;
+    }
+
+    .CodeMirror-lines {
+      padding: 16px 0;
+    }
+
+    .CodeMirror-gutters {
+      background: #0f172a;
+      border-right: 1px solid #263244;
+    }
+
+    .CodeMirror-linenumber {
+      color: #64748b;
+    }
+
+    .cm-s-material-darker .cm-keyword { color: #c792ea; }
+    .cm-s-material-darker .cm-def,
+    .cm-s-material-darker .cm-variable-2 { color: #82aaff; }
+    .cm-s-material-darker .cm-variable,
+    .cm-s-material-darker .cm-property { color: #d6deeb; }
+    .cm-s-material-darker .cm-number { color: #f78c6c; }
+    .cm-s-material-darker .cm-string { color: #c3e88d; }
+    .cm-s-material-darker .cm-comment { color: #7f8c98; font-style: italic; }
+    .cm-s-material-darker .cm-meta { color: #ffcb6b; }
+    .cm-s-material-darker .cm-operator { color: #89ddff; }
+    .cm-s-material-darker .cm-builtin { color: #ffcb6b; }
+
+    aside {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+    }
+
+    .status {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #1849a9;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toolbar-pill {
+      min-width: 160px;
+      min-height: 36px;
+      border-radius: 6px;
+      background: #eef4ff;
+      border: 1px solid #d8e4ff;
+      justify-content: center;
+      color: #1849a9;
+      font-size: 13px;
+    }
+
+    header .pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(3px);
+    }
+
+    .driver-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .driver-dialog.open {
+      display: flex;
+    }
+
+    .driver-panel {
+      width: min(640px, 100%);
+      max-height: min(720px, calc(100vh - 40px));
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.32);
+      overflow: hidden;
+    }
+
+    .driver-panel header {
+      height: auto;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #4c97ff;
+    }
+
+    .driver-panel h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .driver-close {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .driver-content {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .driver-content p {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .driver-package {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+
+    .driver-package strong {
+      color: #1849a9;
+      font-size: 15px;
+    }
+
+    .driver-package ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .download-link {
+      height: 38px;
+      padding: 0 16px;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .driver-note {
+      padding: 10px 12px;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .driver-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .log {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 12px;
+      background: #0b1220;
+      color: #d1d5db;
+      font: 12px/1.5 Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log .ok { color: #86efac; }
+    .log .warn { color: #fbbf24; }
+    .log .bad { color: #fca5a5; }
+    .log .info { color: #93c5fd; }
+
+    .serial-panel {
+      height: 240px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+      background: #07111f;
+    }
+
+    .serial-header {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #1f2937;
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .serial-header button {
+      height: 26px;
+      padding: 0 9px;
+      border-color: #334155;
+      background: #0f172a;
+      color: #dbeafe;
+      font-size: 12px;
+    }
+
+    .serial-output {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 10px 12px;
+      color: #a7f3d0;
+      font: 12px/1.5 Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .serial-output:empty::before {
+      content: "尚未收到 Serial 資料";
+      color: #64748b;
+    }
+
+    .hint {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      background: #fbfcfe;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+
+      main {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .editor-wrap {
+        border-right: 0;
+      }
+
+      .file-tabs {
+        min-height: 42px;
+        padding-top: 8px;
+      }
+
+      textarea {
+        min-height: 56vh;
+      }
+
+      .CodeMirror {
+        min-height: 56vh;
+      }
+
+      .brand-title {
+        font-size: 18px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .header-button {
+        padding: 0 9px;
+        font-size: 13px;
+      }
+
+      aside {
+        min-height: 320px;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-label="TubitBlock Arduino IDE">
+      <img class="brand-logo" src="/static/assets/logo.png" alt="TubitBlock">
+      <h1 class="brand-title">Arduino IDE</h1>
+    </div>
+    <div class="header-actions">
+      <a id="driverBtn" class="header-button" href="/downloads/drivers/CH340.exe" download="CH340.exe">下載驅動</a>
+      <span class="pill" id="serialBadge">Serial: not connected</span>
+    </div>
+  </header>
+
+  <div id="driverDialog" class="driver-dialog" role="dialog" aria-modal="true" aria-labelledby="driverTitle">
+    <section class="driver-panel">
+      <header>
+        <h2 id="driverTitle">第一次使用請先確認 USB 驅動</h2>
+        <button id="driverCloseBtn" class="driver-close" type="button" aria-label="關閉">x</button>
+      </header>
+      <div class="driver-content">
+        <p>如果電腦第一次連接 TubitBlock 控制板，請先下載並開啟 CH340 驅動安裝程式。安裝後重新插拔控制板，再回到此頁選擇序列埠。</p>
+        <div class="driver-package">
+          <strong>CH340 USB Driver for Windows</strong>
+          <ul>
+            <li>下載 CH340.exe 後直接開啟，允許 Windows 執行，再按 INSTALL 完成安裝。</li>
+          </ul>
+        </div>
+        <div class="driver-note">Windows 安裝後若沒有看到 COM Port，請重新插拔控制板，或到裝置管理員確認 USB Serial 裝置是否正常。</div>
+      </div>
+      <div class="driver-actions">
+        <button id="driverLaterBtn" type="button">稍後再說</button>
+        <a id="driverDownloadBtn" class="download-link primary-link" href="/downloads/drivers/CH340.exe" download="CH340.exe">下載 CH340.exe</a>
+        <button id="driverDoneBtn" type="button">我知道了</button>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="editor-wrap">
+      <div class="toolbar">
+        <label>
+          Board
+          <select id="boardSelect">
+            <option value="esp32:esp32:esp32:JTAGAdapter=default,PSRAM=disabled,PartitionScheme=default,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=460800,LoopCore=1,EventsCore=1,DebugLevel=none,EraseFlash=none,ZigbeeMode=default" data-family="esp32" data-upload-baud="460800">ESP32 Dev Module</option>
+            <option value="esp32:esp32:esp32c3" data-family="esp32" data-upload-baud="460800">ESP32-C3 Dev Module</option>
+            <option value="esp32:esp32:esp32c3" data-family="esp32" data-upload-baud="460800">ESP32-C3-02U</option>
+            <option value="arduino:avr:uno" data-family="avr" data-upload-baud="115200">Arduino Uno</option>
+            <option value="arduino:avr:nano:cpu=atmega328" data-family="avr" data-upload-baud="115200">Arduino Nano ATmega328P（新版 Bootloader，115200）</option>
+            <option value="arduino:avr:nano:cpu=atmega328old" data-family="avr" data-upload-baud="57600">Arduino Nano ATmega328P（舊版 Bootloader，57600）</option>
+            <option value="arduino:avr:mega" data-family="avr" data-upload-baud="115200">Arduino Mega 2560</option>
+          </select>
+        </label>
+        <label>
+          核心版本
+          <span class="pill toolbar-pill" id="coreBadge">checking</span>
+        </label>
+        <button id="openInoBtn">開啟 .ino</button>
+        <button id="openFolderBtn">開啟資料夾</button>
+        <button id="downloadFileBtn" type="button" title="下載目前分頁的原始碼檔案">下載目前檔案</button>
+        <button id="compileBtn">編譯</button>
+        <button id="flashBtn" class="primary">編譯並燒錄</button>
+        <button id="connectBtn">選擇序列埠</button>
+        <input id="inoFileInput" type="file" accept=".ino" hidden>
+        <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+      </div>
+      <div class="file-tabs" aria-label="Arduino source files">
+        <div id="fileTabs"></div>
+        <div class="tab-actions">
+          <button id="addFileBtn" class="tab-add" type="button" title="新增檔案" aria-label="新增檔案">+</button>
+          <div id="fileMenu" class="file-menu" aria-label="新增檔案類型">
+            <button type="button" data-ext="ino">Arduino sketch (.ino)</button>
+            <button type="button" data-ext="cpp">C++ source (.cpp)</button>
+            <button type="button" data-ext="c">C source (.c)</button>
+            <button type="button" data-ext="h">Header (.h)</button>
+          </div>
+        </div>
+      </div>
+      <textarea id="codeEditor" spellcheck="false"></textarea>
+    </section>
+
+    <aside>
+      <div class="status">
+        <div class="status-row">
+          <strong>編譯伺服器</strong>
+          <span class="pill" id="serverBadge">checking</span>
+        </div>
+        <div class="status-row">
+          <strong>最後結果</strong>
+          <span class="pill" id="resultBadge">idle</span>
+        </div>
+        <div class="status-row">
+          <strong>Artifacts</strong>
+          <span class="pill" id="artifactBadge">0</span>
+        </div>
+      </div>
+      <div class="log" id="log"></div>
+      <section class="serial-panel" aria-label="Serial output">
+        <div class="serial-header">
+          <span>Serial Output</span>
+          <button id="clearSerialBtn" type="button">清除</button>
+        </div>
+        <div class="serial-output" id="serialOutput"></div>
+      </section>
+      <div class="hint">
+        可開啟本機 .ino 或 Arduino 專案資料夾；額外函式庫須先由管理者安裝至伺服器的 user_libraries，不會自動讀取本機 Arduino IDE 的 libraries。
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="/web-flasher/SerialManager.js?v=20260930-stk500-sync-1"></script>
+  <script src="/web-flasher/Esp32WebFlasher.js"></script>
+  <script src="/web-flasher/Stk500WebFlasher.js?v=20260930-stk500-sync-1"></script>
+  <script>
+    const editor = document.getElementById('codeEditor');
+    const fileTabsEl = document.getElementById('fileTabs');
+    const addFileBtn = document.getElementById('addFileBtn');
+    const fileMenu = document.getElementById('fileMenu');
+    const openInoBtn = document.getElementById('openInoBtn');
+    const openFolderBtn = document.getElementById('openFolderBtn');
+    const downloadFileBtn = document.getElementById('downloadFileBtn');
+    const inoFileInput = document.getElementById('inoFileInput');
+    const folderInput = document.getElementById('folderInput');
+    const boardSelect = document.getElementById('boardSelect');
+    const compileBtn = document.getElementById('compileBtn');
+    const flashBtn = document.getElementById('flashBtn');
+    const connectBtn = document.getElementById('connectBtn');
+    const logEl = document.getElementById('log');
+    const serverBadge = document.getElementById('serverBadge');
+    const coreBadge = document.getElementById('coreBadge');
+    const resultBadge = document.getElementById('resultBadge');
+    const artifactBadge = document.getElementById('artifactBadge');
+    const serialBadge = document.getElementById('serialBadge');
+    const serialOutput = document.getElementById('serialOutput');
+    const clearSerialBtn = document.getElementById('clearSerialBtn');
+    const driverBtn = document.getElementById('driverBtn');
+    const driverDialog = document.getElementById('driverDialog');
+    const driverCloseBtn = document.getElementById('driverCloseBtn');
+    const driverLaterBtn = document.getElementById('driverLaterBtn');
+    const driverDownloadBtn = document.getElementById('driverDownloadBtn');
+    const driverDoneBtn = document.getElementById('driverDoneBtn');
+
+    let serialManager = null;
+    let lastCompile = null;
+    let boardInfoByFqbn = new Map();
+    const serialDecoder = new TextDecoder();
+    let busy = false;
+
+    const starterCode = `/*
+=========================================
+Arduino IDE 基本程式架構
+=========================================
+*/
+
+#include <Arduino.h>
+
+// 【函式庫引用區】
+// 通常放：
+// - #include <Servo.h>
+// - #include <Wire.h>
+// - #include <WiFi.h>
+// - #include <Adafruit_GFX.h>
+// 用於引用外部功能庫（lib、include）
+
+
+
+
+// 【全域變數區】
+// 通常放：
+// - 腳位設定
+// - 感測器數值
+// - 狀態變數
+// - 計時器變數
+// - PID參數、速度變數等
+
+// 範例：
+// int ledPin = 13;
+// int speed = 100;
+// bool state = false;
+
+
+
+
+void setup() {
+
+  // 【初始化設定區】
+  // 通常放：
+  // - Serial.begin()
+  // - pinMode()
+  // - 感測器初始化
+  // - OLED、Servo、WiFi 初始化
+  // - 預設狀態設定
+
+}
+
+
+
+
+void loop() {
+
+  // 【主程式區】
+  // 通常放：
+  // - 感測器讀取
+  // - if 條件判斷
+  // - 馬達、LED、蜂鳴器控制
+  // - 畫面更新
+  // - 資料收發
+  // - 重複執行的程式
+
+}
+
+
+
+
+// 【自訂函式區】（可選）
+// 通常放：
+// - 馬達控制函式
+// - LED控制函式
+// - 感測器讀取函式
+// - 畫面顯示函式
+// - 可重複使用功能
+
+// 範例：
+// void motorRun() {
+//
+// }
+
+// void ledControl() {
+//
+// }`;
+
+    const FILES_KEY = 'tubit_arduino_ide_files_v1';
+    const ACTIVE_FILE_KEY = 'tubit_arduino_ide_active_file_v1';
+    const LEGACY_CODE_KEY = 'tubit_arduino_c_code';
+    const DRIVER_GUIDE_KEY = 'tubit_arduino_driver_guide_seen_v1';
+    let files = loadFiles();
+    let activeFileId = localStorage.getItem(ACTIVE_FILE_KEY) || files[0].id;
+    if (!files.some(file => file.id === activeFileId)) activeFileId = files[0].id;
+    let codeMirror = null;
+
+    function makeId() {
+      return `file_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+    }
+
+    function defaultFileName(ext) {
+      const base = ext === 'ino' ? 'sketch' : `new_file`;
+      let index = 0;
+      let candidate = `${base}.${ext}`;
+      while (files.some(file => file.name === candidate)) {
+        index += 1;
+        candidate = `${base}_${index}.${ext}`;
+      }
+      return candidate;
+    }
+
+    function sanitizeFileName(name, ext) {
+      const safeExt = ext.replace(/[^a-z0-9]/gi, '').toLowerCase();
+      const fallback = defaultFileName(safeExt);
+      const raw = String(name || fallback).trim().replace(/[\\/:*?"<>|]/g, '_');
+      const withExt = raw.toLowerCase().endsWith(`.${safeExt}`) ? raw : `${raw}.${safeExt}`;
+      return withExt.replace(/^\.+/, '') || fallback;
+    }
+
+    function sanitizeProjectPath(name) {
+      return String(name || '')
+        .replace(/\\/g, '/')
+        .split('/')
+        .map(part => part.trim().replace(/[\\:*?"<>|]/g, '_').replace(/^\.+$/, ''))
+        .filter(Boolean)
+        .join('/');
+    }
+
+    function isSourceFileName(name) {
+      return /\.(ino|cpp|c|h|hpp)$/i.test(name || '');
+    }
+
+    function sortSourceFiles(list) {
+      return list.slice().sort((a, b) => {
+        const rank = name => name.toLowerCase().endsWith('.ino') ? 0 : 1;
+        return rank(a.name) - rank(b.name) || a.name.localeCompare(b.name);
+      });
+    }
+
+    function resetProject(nextFiles, activeName) {
+      if (!nextFiles.length) return;
+      saveActiveEditor();
+      files = sortSourceFiles(nextFiles);
+      const active = files.find(file => file.name === activeName) || files.find(file => file.name.toLowerCase().endsWith('.ino')) || files[0];
+      activeFileId = active.id;
+      setEditorValue(active.code);
+      lastCompile = null;
+      artifactBadge.textContent = '0';
+      resultBadge.textContent = 'edited';
+      saveFiles();
+      renderTabs();
+    }
+
+    async function readTextFile(file) {
+      return await file.text();
+    }
+
+    function loadFiles() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(FILES_KEY) || 'null');
+        if (Array.isArray(parsed) && parsed.length) {
+          return parsed
+            .filter(file => file && typeof file.name === 'string')
+            .filter(file => isSourceFileName(file.name))
+            .map(file => ({
+              id: file.id || makeId(),
+              name: sanitizeProjectPath(file.name) || 'sketch.ino',
+              code: typeof file.code === 'string' ? file.code : ''
+            }));
+        }
+      } catch (err) {
+        console.warn('[ArduinoC] Failed to load source tabs', err);
+      }
+      return [{
+        id: makeId(),
+        name: 'sketch.ino',
+        code: localStorage.getItem(LEGACY_CODE_KEY) || starterCode
+      }];
+    }
+
+    function getActiveFile() {
+      return files.find(file => file.id === activeFileId) || files[0];
+    }
+
+    function saveFiles() {
+      localStorage.setItem(FILES_KEY, JSON.stringify(files));
+      localStorage.setItem(ACTIVE_FILE_KEY, activeFileId);
+      const inoFile = files.find(file => file.name.toLowerCase().endsWith('.ino')) || files[0];
+      localStorage.setItem(LEGACY_CODE_KEY, inoFile.code);
+    }
+
+    function setEditorValue(code) {
+      if (codeMirror) {
+        codeMirror.off('change', markCodeChanged);
+        codeMirror.setValue(code);
+        codeMirror.on('change', markCodeChanged);
+        requestAnimationFrame(() => codeMirror.refresh());
+      } else {
+        editor.value = code;
+      }
+    }
+
+    function saveActiveEditor() {
+      const active = getActiveFile();
+      if (!active) return;
+      active.code = getCode();
+      saveFiles();
+    }
+
+    function renderTabs() {
+      fileTabsEl.textContent = '';
+      files.forEach(file => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = `file-tab${file.id === activeFileId ? ' active' : ''}`;
+        tab.title = file.name;
+
+        const name = document.createElement('span');
+        name.className = 'file-tab-name';
+        name.textContent = file.name;
+        tab.appendChild(name);
+
+        if (files.length > 1) {
+          const close = document.createElement('span');
+          close.className = 'file-tab-close';
+          close.textContent = 'x';
+          close.title = '關閉檔案';
+          close.addEventListener('click', event => {
+            event.stopPropagation();
+            removeFile(file.id);
+          });
+          tab.appendChild(close);
+        }
+
+        tab.addEventListener('click', () => switchFile(file.id));
+        fileTabsEl.appendChild(tab);
+      });
+    }
+
+    function switchFile(id) {
+      if (id === activeFileId) return;
+      saveActiveEditor();
+      activeFileId = id;
+      setEditorValue(getActiveFile().code);
+      saveFiles();
+      renderTabs();
+    }
+
+    function addFile(ext) {
+      fileMenu.classList.remove('open');
+      const defaultName = defaultFileName(ext);
+      const entered = window.prompt(`新增 ${ext.toUpperCase()} 檔案名稱`, defaultName);
+      if (entered === null) return;
+      saveActiveEditor();
+      const name = sanitizeFileName(entered, ext);
+      const file = { id: makeId(), name, code: '' };
+      files.push(file);
+      activeFileId = file.id;
+      setEditorValue('');
+      saveFiles();
+      renderTabs();
+      log(`新增檔案: ${name}`, 'info');
+    }
+
+    function removeFile(id) {
+      const file = files.find(item => item.id === id);
+      if (!file || files.length <= 1) return;
+      if (!window.confirm(`關閉 ${file.name}？內容會從此瀏覽器移除。`)) return;
+      files = files.filter(item => item.id !== id);
+      if (activeFileId === id) {
+        activeFileId = files[0].id;
+        setEditorValue(files[0].code);
+      }
+      saveFiles();
+      renderTabs();
+      log(`關閉檔案: ${file.name}`, 'warn');
+    }
+
+    async function openInoFile(file) {
+      if (!file || !file.name.toLowerCase().endsWith('.ino')) return;
+      const name = sanitizeProjectPath(file.name) || 'sketch.ino';
+      const code = await readTextFile(file);
+      resetProject([{ id: makeId(), name, code }], name);
+      log(`已開啟 ${name}`, 'ok');
+    }
+
+    async function openProjectFolder(fileList) {
+      const selected = Array.from(fileList || [])
+        .filter(file => isSourceFileName(file.name))
+        .map(file => ({
+          file,
+          path: sanitizeProjectPath(file.webkitRelativePath || file.name)
+        }))
+        .filter(item => item.path && isSourceFileName(item.path));
+
+      if (!selected.length) {
+        log('資料夾內沒有找到 .ino、.cpp、.c、.h 或 .hpp。', 'warn');
+        return;
+      }
+
+      const roots = new Set(selected.map(item => item.path.split('/')[0]).filter(Boolean));
+      if (roots.size === 1) {
+        const root = selected[0].path.split('/')[0];
+        selected.forEach(item => {
+          const withoutRoot = item.path.slice(root.length + 1);
+          if (withoutRoot) item.path = withoutRoot;
+        });
+      }
+
+      const nextFiles = [];
+      for (const item of selected) {
+        nextFiles.push({
+          id: makeId(),
+          name: item.path,
+          code: await readTextFile(item.file)
+        });
+      }
+      const ino = nextFiles.find(file => file.name.toLowerCase().endsWith('.ino'));
+      resetProject(nextFiles, ino?.name || nextFiles[0].name);
+      log(`已讀取資料夾，共 ${nextFiles.length} 個 Arduino 原始檔`, 'ok');
+    }
+
+    function downloadActiveFile() {
+      saveActiveEditor();
+      const file = getActiveFile();
+      if (!file) {
+        log('目前沒有可下載的檔案。', 'warn');
+        return;
+      }
+
+      const fileName = file.name.split('/').pop() || 'sketch.ino';
+      const blob = new Blob([file.code], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      log(`已下載 ${fileName}`, 'ok');
+    }
+
+    function buildCompileCode() {
+      saveActiveEditor();
+      const inoFiles = files.filter(file => file.name.toLowerCase().endsWith('.ino'));
+      const otherFiles = files.filter(file => !file.name.toLowerCase().endsWith('.ino'));
+      return [...inoFiles, ...otherFiles]
+        .map(file => `\n// ===== ${file.name} =====\n${file.code.trimEnd()}\n`)
+        .join('\n')
+        .replace(/\u00A0/g, ' ');
+    }
+
+    function buildCompileFiles() {
+      saveActiveEditor();
+      return sortSourceFiles(files)
+        .filter(file => isSourceFileName(file.name))
+        .map(file => ({
+          name: sanitizeProjectPath(file.name),
+          code: file.code.replace(/\u00A0/g, ' ')
+        }));
+    }
+
+    function buildCompileEntryFile() {
+      const active = files.find(file => file.id === activeFileId);
+      return (active && active.name.toLowerCase().endsWith('.ino') ? active
+        : files.find(file => file.name.toLowerCase().endsWith('.ino')))?.name || null;
+    }
+
+    function getCode() {
+      return codeMirror ? codeMirror.getValue() : editor.value;
+    }
+
+    function markCodeChanged() {
+      const active = getActiveFile();
+      if (active) active.code = getCode();
+      saveFiles();
+      lastCompile = null;
+      artifactBadge.textContent = '0';
+      resultBadge.textContent = 'edited';
+    }
+
+    editor.value = getActiveFile().code;
+    renderTabs();
+
+    if (window.CodeMirror) {
+      codeMirror = window.CodeMirror.fromTextArea(editor, {
+        mode: 'text/x-c++src',
+        theme: 'material-darker',
+        lineNumbers: true,
+        indentUnit: 2,
+        tabSize: 2,
+        indentWithTabs: false,
+        smartIndent: true,
+        matchBrackets: true,
+        autoCloseBrackets: true,
+        styleActiveLine: false,
+        viewportMargin: 40
+      });
+      codeMirror.on('change', markCodeChanged);
+      requestAnimationFrame(() => codeMirror.refresh());
+    } else {
+      editor.addEventListener('input', markCodeChanged);
+    }
+
+    addFileBtn.addEventListener('click', event => {
+      event.stopPropagation();
+      fileMenu.classList.toggle('open');
+    });
+
+    fileMenu.addEventListener('click', event => {
+      const target = event.target.closest('button[data-ext]');
+      if (!target) return;
+      addFile(target.dataset.ext);
+    });
+
+    openInoBtn.addEventListener('click', () => {
+      inoFileInput.value = '';
+      inoFileInput.click();
+    });
+
+    openFolderBtn.addEventListener('click', () => {
+      folderInput.value = '';
+      folderInput.click();
+    });
+
+    downloadFileBtn.addEventListener('click', downloadActiveFile);
+
+    inoFileInput.addEventListener('change', async () => {
+      try {
+        await openInoFile(inoFileInput.files[0]);
+      } catch (err) {
+        log(`開啟 .ino 失敗: ${err.message}`, 'bad');
+      }
+    });
+
+    folderInput.addEventListener('change', async () => {
+      try {
+        await openProjectFolder(folderInput.files);
+      } catch (err) {
+        log(`讀取資料夾失敗: ${err.message}`, 'bad');
+      }
+    });
+
+    document.addEventListener('click', event => {
+      if (!fileMenu.contains(event.target) && event.target !== addFileBtn) {
+        fileMenu.classList.remove('open');
+      }
+    });
+
+    function openDriverDialog() {
+      driverDialog.classList.add('open');
+      driverDownloadBtn.focus();
+    }
+
+    function closeDriverDialog(markSeen) {
+      driverDialog.classList.remove('open');
+      if (markSeen) localStorage.setItem(DRIVER_GUIDE_KEY, '1');
+    }
+
+    function appendSerialOutput(bytes) {
+      const text = serialDecoder.decode(bytes, { stream: true });
+      if (!text) return;
+      serialOutput.textContent += text;
+      if (serialOutput.textContent.length > 30000) {
+        serialOutput.textContent = serialOutput.textContent.slice(-24000);
+      }
+      serialOutput.scrollTop = serialOutput.scrollHeight;
+    }
+
+    driverBtn.addEventListener('click', () => localStorage.setItem(DRIVER_GUIDE_KEY, '1'));
+    driverCloseBtn.addEventListener('click', () => closeDriverDialog(false));
+    driverLaterBtn.addEventListener('click', () => closeDriverDialog(false));
+    driverDownloadBtn.addEventListener('click', () => closeDriverDialog(true));
+    driverDoneBtn.addEventListener('click', () => closeDriverDialog(true));
+    clearSerialBtn.addEventListener('click', () => {
+      serialOutput.textContent = '';
+    });
+    driverDialog.addEventListener('click', event => {
+      if (event.target === driverDialog) closeDriverDialog(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && driverDialog.classList.contains('open')) {
+        closeDriverDialog(false);
+      }
+    });
+
+    function log(message, cls) {
+      const line = document.createElement('div');
+      if (cls) line.className = cls;
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+      logEl.appendChild(line);
+      while (logEl.children.length > 500) {
+        logEl.removeChild(logEl.firstChild);
+      }
+      logEl.scrollTop = logEl.scrollHeight;
+      console.log('[ArduinoC]', message);
+    }
+
+    function setBusy(nextBusy) {
+      busy = nextBusy;
+      compileBtn.disabled = nextBusy;
+      flashBtn.disabled = nextBusy;
+      connectBtn.disabled = nextBusy;
+      boardSelect.disabled = nextBusy;
+      openInoBtn.disabled = nextBusy;
+      openFolderBtn.disabled = nextBusy;
+      downloadFileBtn.disabled = nextBusy;
+    }
+
+    function getBoardFamily() {
+      return boardSelect.selectedOptions[0]?.dataset.family || 'esp32';
+    }
+
+    function getBoardUploadBaud() {
+      const baudRate = Number(boardSelect.selectedOptions[0]?.dataset.uploadBaud);
+      if (!Number.isFinite(baudRate) || baudRate <= 0) {
+        throw new Error('目前控制板沒有有效的燒錄速度設定。');
+      }
+      return baudRate;
+    }
+
+    function baseFqbn(value) {
+      const parts = String(value || '').split(':');
+      return parts.length >= 3 ? parts.slice(0, 3).join(':') : String(value || '');
+    }
+
+    function setBoardInfoList(list) {
+      boardInfoByFqbn = new Map();
+      (list || []).forEach(board => {
+        if (!board || !board.fqbn) return;
+        boardInfoByFqbn.set(board.fqbn, board);
+        boardInfoByFqbn.set(baseFqbn(board.fqbn), board);
+      });
+      updateCoreVersion();
+    }
+
+    function updateCoreVersion() {
+      const selected = boardSelect.value;
+      const board = boardInfoByFqbn.get(selected) || boardInfoByFqbn.get(baseFqbn(selected));
+      const platform = board?.platform;
+      if (!platform?.id || !platform?.installed) {
+        coreBadge.textContent = 'unknown';
+        coreBadge.title = '尚未取得此控制板核心版本';
+        return;
+      }
+      coreBadge.textContent = `${platform.id} ${platform.installed}`;
+      const latest = platform.latest && platform.latest !== platform.installed ? `，latest ${platform.latest}` : '';
+      coreBadge.title = `${platform.name || platform.id} installed ${platform.installed}${latest}`;
+    }
+
+    function validateCode(code) {
+      if (!code || code.trim().length < 20) {
+        throw new Error('程式碼太短，請貼上完整 Arduino sketch。');
+      }
+      if (!code.includes('void setup') || !code.includes('void loop')) {
+        throw new Error('找不到 void setup() 或 void loop()。');
+      }
+    }
+
+    async function checkServer() {
+      try {
+        const resp = await fetch('/boards', { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        setBoardInfoList(data?.boards?.boards || data?.boards || []);
+        serverBadge.textContent = 'online';
+        log('/boards OK', 'ok');
+      } catch (err) {
+        serverBadge.textContent = 'error';
+        coreBadge.textContent = 'error';
+        coreBadge.title = err.message;
+        log(`編譯伺服器檢查失敗: ${err.message}`, 'bad');
+      }
+    }
+
+    async function ensureSerial(baudRate) {
+      if (!('serial' in navigator)) {
+        throw new Error('此瀏覽器不支援 Web Serial，請使用 Chrome 或 Edge。');
+      }
+      const requestedBaudRate = Number(baudRate);
+      if (!Number.isFinite(requestedBaudRate) || requestedBaudRate <= 0) {
+        throw new Error('序列埠速度設定無效。');
+      }
+      if (!serialManager) {
+        serialManager = new window.SerialManager();
+        window.serialManager = serialManager;
+      }
+      serialManager.onDataReceived = appendSerialOutput;
+      if (serialManager.isOpen && serialManager.port) {
+        if (serialManager._lastBaudRate !== requestedBaudRate) {
+          log(`控制板燒錄速度已變更，重新以 ${requestedBaudRate} baud 開啟序列埠`, 'info');
+          await serialManager.close(true);
+          await serialManager.open(requestedBaudRate);
+        }
+        serialBadge.textContent = `Serial: ${requestedBaudRate}`;
+        return serialManager;
+      }
+      const reconnected = await serialManager.reconnect(requestedBaudRate);
+      if (!reconnected) {
+        await serialManager.requestPort();
+        await serialManager.open(requestedBaudRate);
+      }
+      serialBadge.textContent = `Serial: ${requestedBaudRate}`;
+      return serialManager;
+    }
+
+    async function compileCurrentCode() {
+      const code = buildCompileCode();
+      const sourceFiles = buildCompileFiles();
+      validateCode(code);
+      resultBadge.textContent = 'compiling';
+      artifactBadge.textContent = '0';
+      log(`開始編譯: ${boardSelect.selectedOptions[0].textContent} (${sourceFiles.length} file${sourceFiles.length > 1 ? 's' : ''})`, 'info');
+
+      const resp = await fetch('/compile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code,
+          files: sourceFiles,
+          entryFile: buildCompileEntryFile(),
+          fqbn: boardSelect.value,
+          board: boardSelect.value
+        })
+      });
+
+      let result;
+      try {
+        result = await resp.json();
+      } catch (err) {
+        throw new Error(`編譯伺服器回應不是 JSON: HTTP ${resp.status}`);
+      }
+
+      if (!resp.ok || !result.success) {
+        throw new Error(result.error || `編譯失敗: HTTP ${resp.status}`);
+      }
+
+      lastCompile = result;
+      const names = Object.keys(result.artifacts || {});
+      artifactBadge.textContent = String(names.length);
+      resultBadge.textContent = 'compiled';
+      log(`編譯成功，取得 ${names.length} 個 artifact`, 'ok');
+      names.forEach(name => log(`artifact: ${name}`));
+      if (Array.isArray(result.compiledSourceFiles)) {
+        result.compiledSourceFiles.forEach(name => log(`專案來源: ${name}`));
+      }
+      if (result.ignoredInoFiles?.length) {
+        log(`未編譯其他資料夾的範例: ${result.ignoredInoFiles.join(', ')}`, 'info');
+      }
+      return result;
+    }
+
+    function base64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function flashCompiled(result) {
+      if (!result || !result.artifacts) {
+        throw new Error('沒有可燒錄的編譯結果。');
+      }
+
+      const family = getBoardFamily();
+      if (family === 'avr') {
+        const hexEntry = Object.entries(result.artifacts)
+          .find(([name]) => {
+            const lowerName = name.toLowerCase();
+            return lowerName.endsWith('.hex') && !lowerName.endsWith('.with_bootloader.hex');
+          });
+        if (!hexEntry) throw new Error('AVR 燒錄需要不含 Bootloader 的 .hex artifact。');
+        const uploadBaud = getBoardUploadBaud();
+        const manager = await ensureSerial(uploadBaud);
+        const hexText = new TextDecoder('utf-8').decode(base64ToBytes(hexEntry[1]));
+        log(`開始 AVR/STK500 燒錄: ${hexEntry[0]}；FQBN=${boardSelect.value}；baud=${uploadBaud}`, 'info');
+        const flasher = new window.Stk500WebFlasher(manager, msg => log(msg));
+        await flasher.flashHexContent(hexText);
+        resultBadge.textContent = 'flashed';
+        log('AVR 燒錄完成', 'ok');
+        return;
+      }
+
+      const flashAddresses = result.flashAddresses || {};
+      const files = [];
+      for (const [name, base64] of Object.entries(result.artifacts)) {
+        const bn = name.includes('/') ? name.split('/').pop() : name;
+        if (!bn.endsWith('.bin')) continue;
+        let address = flashAddresses[name];
+        if (address === undefined) {
+          if (bn.includes('merged')) continue;
+          if (bn.includes('bootloader')) address = 0x1000;
+          else if (bn === 'boot_app0.bin') address = 0xe000;
+          else if (bn.includes('partitions')) address = 0x8000;
+          else address = 0x10000;
+        }
+        files.push({ data: base64ToBytes(base64), address });
+        log(`${name} -> 0x${address.toString(16).toUpperCase()}`);
+      }
+      if (!files.length) throw new Error('ESP32 燒錄找不到 .bin artifact。');
+      const manager = await ensureSerial(getBoardUploadBaud());
+      log(`開始 ESP32 燒錄，共 ${files.length} 個檔案`, 'info');
+      const flasher = new window.Esp32WebFlasher(manager, msg => log(msg));
+      await flasher.flashData(files);
+      resultBadge.textContent = 'flashed';
+      log('ESP32 燒錄完成', 'ok');
+    }
+
+    compileBtn.addEventListener('click', async () => {
+      if (busy) return;
+      setBusy(true);
+      try {
+        await compileCurrentCode();
+      } catch (err) {
+        resultBadge.textContent = 'error';
+        log(err.message, 'bad');
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    flashBtn.addEventListener('click', async () => {
+      if (busy) return;
+      setBusy(true);
+      try {
+        const result = lastCompile || await compileCurrentCode();
+        await flashCompiled(result);
+      } catch (err) {
+        resultBadge.textContent = 'error';
+        log(err.message, 'bad');
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    connectBtn.addEventListener('click', async () => {
+      if (busy) return;
+      setBusy(true);
+      try {
+        await ensureSerial(getBoardUploadBaud());
+        log('序列埠已連線', 'ok');
+      } catch (err) {
+        serialBadge.textContent = 'Serial: error';
+        log(err.message, 'bad');
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    boardSelect.addEventListener('change', () => {
+      lastCompile = null;
+      resultBadge.textContent = 'idle';
+      artifactBadge.textContent = '0';
+      updateCoreVersion();
+    });
+
+    updateCoreVersion();
+    checkServer();
+    if (!localStorage.getItem(DRIVER_GUIDE_KEY)) {
+      requestAnimationFrame(openDriverDialog);
+    }
+  </script>
+</body>
+</html>

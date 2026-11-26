@@ -25,6 +25,12 @@ These are the active contributors of this project that you may contact if there 
 - [eshicks4](https://github.com/eshicks4)
 - [Jim-2249](https://github.com/Jim-2249)
 - [pmalasp](https://github.com/pmalasp )
-
+- [ElectronicsArchiver}(https://github.com/ElectronicsArchiver) improving documentation
+- [Stephen Humphries](https://github.com/sjahu)Fix for: Prevent long delay caused by overflow when frame duration < repeat period #1028
+- [Daniel Wallner](https://github.com/danielwallner) Bang & Olufsen protocol.
+- [slott](https://stackoverflow.com/users/11680056/sklott) Seeduino print(unsigned long long...) support.
+- [Joe Ostrander](https://github.com/joeostrander) Added support for attiny1614.
+- [Buzzerb](https://github.com/Buzzerb) Added Extended NEC protocol to TinyIR and making it more consistent.
+- [akellai](https://github.com/akellai) Added ESP 3.0 support.
 
 Note: Please let [ArminJo](https://github.com/ArminJo) know if you have been missed.

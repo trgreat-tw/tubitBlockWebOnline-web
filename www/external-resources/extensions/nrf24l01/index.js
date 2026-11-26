@@ -18,7 +18,7 @@ const nrf24l01 = formatMessage => ({
     library: 'lib',
     official: true,
     tags: ['communication'],
-    helpLink: 'https://wiki.tubitblock.cc'
+    helpLink: 'https://wiki.openblock.cc'
 });
 
 module.exports = nrf24l01;

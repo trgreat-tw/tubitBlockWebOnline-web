@@ -3,7 +3,7 @@
 /* eslint-disable require-jsdoc */
 function registerToolboxs () {
     return `
-<category name="%{BKY_TUBITV2_DTC_CATEGORY}" id="TUBITV2_DTC_CATEGORY" colour="#FF6700" secondaryColour="#FF6700" iconURI="../external-resources/extensions/TUBITV2_DTC/assets/dtcv1.png">
+<category name="%{BKY_TUBITV2_DTC_CATEGORY}" id="TUBITV2_DTC_CATEGORY" colour="#FF6700" secondaryColour="#FF6700">
 
 <label text="%{BKY_TUBITV2_DTC_LABEL_ADVANCE_A}" />
 

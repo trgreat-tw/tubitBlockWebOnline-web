@@ -79,6 +79,18 @@ function registerBlocks (Blockly) {
         }
     };
 
+    Blockly.Blocks.dht_readStatus = {
+        init: function () {
+            this.jsonInit({
+                message0: Blockly.Msg.DHT_READ_STATUS,
+                args0: [{type: 'input_value', name: 'NO'}],
+                colour: color,
+                secondaryColour: secondaryColour,
+                extensions: ['output_string'],
+                tooltip: Blockly.Msg.DHT_READ_STATUS_TIP
+            });
+        }
+    };
     return Blockly;
 }
 

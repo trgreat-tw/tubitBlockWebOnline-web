@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>兔比積木 TU:bitBlock｜支援控制板、Windows 離線版與技術文件</title>
+  <meta name="description" content="兔比積木（TU:bitBlock，亦稱兔比、TU:bit）是基於 OpenBlock 延伸的圖像化程式工具，支援 Arduino、ESP32 等控制板，並提供 Windows 離線版、技術文件與客製化服務。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="theme-color" content="#4d97ff">
+  <link rel="canonical" href="https://tubitblock.trgreat.com/about-tubitblock.html">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="兔比積木 TU:bitBlock">
+  <meta property="og:title" content="兔比積木 TU:bitBlock｜支援控制板與 Windows 離線版">
+  <meta property="og:description" content="基於 OpenBlock 延伸的兔比積木，協助國中小學生從積木程式進入機器人與 Arduino、ESP32 控制板實作。">
+  <meta property="og:url" content="https://tubitblock.trgreat.com/about-tubitblock.html">
+  <meta property="og:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
+  <meta property="og:image:alt" content="兔比積木 TU:bitBlock Logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="兔比積木 TU:bitBlock｜支援控制板與 Windows 離線版">
+  <meta name="twitter:description" content="兔比積木提供 Arduino、ESP32 積木程式設計、Windows 離線版下載與 TU Wiki 技術文件。">
+  <meta name="twitter:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "關於兔比積木 TU:bitBlock",
+    "url": "https://tubitblock.trgreat.com/about-tubitblock.html",
+    "inLanguage": "zh-TW",
+    "mainEntity": {
+      "@type": "WebApplication",
+      "name": "兔比積木 TU:bitBlock",
+      "alternateName": ["兔比積木", "兔比", "TU:bit", "TU:bitBlock", "TubitBlock"],
+      "url": "https://tubitblock.trgreat.com/",
+      "description": "兔比積木（TU:bitBlock）是基於 OpenBlock 延伸、專為國中小學生設計的圖像化程式編輯工具，支援 Arduino、ESP32 等控制板。",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://trgreat.com/tubit-block-scratch/",
+        "https://www.facebook.com/groups/1522381881968850",
+        "https://github.com/trgreat-tw"
+      ],
+      "downloadUrl": "https://drive.google.com/drive/folders/1-yIeO1Y8nycgFLv-6VtKNN_Rkdockg61",
+      "softwareHelp": "https://trgreat.com/tu-wiki/",
+      "featureList": [
+        "Scratch 式積木程式設計",
+        "C/C++ 程式碼對照",
+        "Arduino 與 ESP32 線上編譯",
+        "Web Serial USB 燒錄",
+        "序列埠監控"
+      ],
+      "provider": {
+        "@type": "Organization",
+        "name": "東業創新科技有限公司 X 鴻兔科技",
+        "url": "https://www.trgreat.com/",
+        "email": "hr_user@trgreat.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      }
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --blue: #4d97ff;
+      --blue-dark: #185fae;
+      --orange: #f59e0b;
+      --green: #159455;
+      --ink: #172033;
+      --muted: #526071;
+      --line: #d8e1ec;
+      --soft: #f4f7fb;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--blue-dark); }
+    .topbar {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px clamp(18px, 5vw, 72px);
+      background: var(--blue);
+      border-bottom: 1px solid rgba(255,255,255,.35);
+    }
+    .topbar img { display: block; width: auto; height: 42px; }
+    .topbar nav { display: flex; align-items: center; gap: 12px; }
+    .topbar nav a {
+      color: var(--white);
+      font-weight: 750;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+    .topbar nav a:hover, .topbar nav a:focus-visible { background: rgba(255,255,255,.18); }
+    .intro {
+      position: relative;
+      overflow: hidden;
+      background: var(--blue);
+      color: var(--white);
+      padding: clamp(42px, 6vw, 68px) clamp(20px, 7vw, 110px) 48px;
+    }
+    .intro-inner { position: relative; max-width: 1120px; min-height: 280px; margin: 0 auto; padding-right: 330px; }
+    .intro-mascot {
+      position: absolute;
+      right: 4px;
+      bottom: -54px;
+      width: min(300px, 26vw);
+      height: auto;
+      display: block;
+    }
+    h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+    h1 { max-width: 900px; margin: 0; font-size: clamp(36px, 5vw, 58px); }
+    .lead { max-width: 820px; margin: 16px 0 0; font-size: clamp(17px, 2vw, 21px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 2px solid var(--white);
+      border-radius: 6px;
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .action.primary {
+      min-height: 58px;
+      padding: 0 26px;
+      background: var(--orange);
+      border-color: #ffd27a;
+      color: var(--ink);
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(23,32,51,.24);
+    }
+    .action.primary:hover, .action.primary:focus-visible {
+      background: #ffb525;
+      filter: none;
+      box-shadow: 0 10px 24px rgba(23,32,51,.3);
+    }
+    .action.primary:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+    .action:hover, .action:focus-visible { transform: translateY(-1px); filter: brightness(.96); }
+    .tabbed-content { min-height: 660px; background: var(--soft); }
+    .page-tabbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 5px 14px rgba(23,32,51,.06);
+    }
+    .page-tabs {
+      max-width: 1120px;
+      display: flex;
+      gap: 4px;
+      margin: 0 auto;
+      padding: 9px 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .page-tab {
+      min-height: 44px;
+      flex: 1 0 auto;
+      padding: 0 16px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .page-tab:hover, .page-tab:focus-visible { background: #edf5ff; color: var(--blue-dark); }
+    .page-tab.is-active { border-bottom-color: var(--blue-dark); background: #edf5ff; color: var(--blue-dark); }
+    .page-panel { max-width: 1120px; margin: 0 auto; padding: 42px 0 58px; }
+    .page-panel.is-active { animation: panel-in .22s ease-out; }
+    .panel-divider { height: 1px; margin: 42px 0; background: var(--line); }
+    .panel-heading-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      gap: 28px;
+      align-items: end;
+    }
+    .panel-heading-row .section-heading { margin-bottom: 18px; }
+    .panel-mascot {
+      display: block;
+      width: 180px;
+      height: 190px;
+      object-fit: contain;
+      object-position: center bottom;
+      justify-self: end;
+    }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .band { padding: 58px clamp(20px, 7vw, 110px); }
+    .band.soft { background: var(--soft); }
+    .content { max-width: 1120px; margin: 0 auto; }
+    .section-heading { max-width: 780px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 18px; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+      gap: clamp(34px, 7vw, 86px);
+      align-items: start;
+    }
+    .story-kicker { margin: 0 0 8px; color: var(--blue-dark); font-weight: 850; }
+    .story-grid h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
+    .story-copy { border-left: 4px solid var(--orange); padding-left: 24px; }
+    .story-copy p { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
+    .story-copy p:last-child { margin-bottom: 0; }
+    .product-carousel {
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+    .carousel-slide { margin: 0; background: var(--white); }
+    .carousel-slide.is-active { animation: carousel-in .28s ease-out; }
+    .carousel-image-link {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #dfe8f4;
+      cursor: zoom-in;
+    }
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .carousel-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      min-height: 86px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+    }
+    .carousel-caption strong { display: block; margin-bottom: 3px; font-size: 20px; }
+    .carousel-caption span { color: var(--muted); }
+    .carousel-caption .carousel-count { color: var(--blue-dark); font-weight: 800; white-space: nowrap; }
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 62px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      background: #f9fbfe;
+    }
+    .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 2px solid var(--blue-dark);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .carousel-dot.is-active { background: var(--blue-dark); }
+    .carousel-buttons { display: flex; gap: 8px; }
+    .carousel-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--blue-dark);
+      font-size: 22px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .carousel-icon:hover, .carousel-icon:focus-visible { border-color: var(--blue-dark); background: #edf5ff; }
+    @keyframes carousel-in { from { opacity: 0; } to { opacity: 1; } }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+      gap: clamp(30px, 6vw, 72px);
+      align-items: center;
+    }
+    .platform-grid img { display: block; width: min(100%, 500px); height: auto; margin: 0 auto; }
+    .feature-list { margin: 20px 0 0; padding: 0; list-style: none; }
+    .feature-list li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--line); position: relative; }
+    .feature-list li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); position: absolute; left: 0; top: 23px; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; counter-reset: step; }
+    .step { counter-increment: step; border-top: 4px solid var(--blue); padding-top: 18px; }
+    .step::before { content: counter(step, decimal-leading-zero); display: block; color: var(--blue-dark); font-size: 28px; font-weight: 850; }
+    .step h3 { margin: 6px 0; font-size: 19px; }
+    .step p { margin: 0; color: var(--muted); }
+    .board-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+      border-top: 1px solid var(--line);
+    }
+    .board-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .board-item h3 { margin: 0 0 6px; font-size: 21px; }
+    .board-item p { margin: 0; color: var(--muted); }
+    .support-note {
+      margin: 22px 0 0;
+      padding-left: 18px;
+      border-left: 4px solid var(--orange);
+      color: var(--muted);
+    }
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+    .resource { border-top: 4px solid var(--blue); padding-top: 20px; }
+    .resource.docs { border-top-color: var(--green); }
+    .resource.github { border-top-color: #24292f; }
+    .resource h3 { margin: 0 0 8px; font-size: 24px; }
+    .resource p { margin: 0; color: var(--muted); }
+    .resource ul { margin: 18px 0 0; padding-left: 20px; color: var(--muted); }
+    .resource-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .resource-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 2px solid var(--blue-dark);
+      border-radius: 6px;
+      background: var(--blue-dark);
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .resource-action.secondary { background: var(--white); color: var(--blue-dark); }
+    .resource-action:hover, .resource-action:focus-visible { filter: brightness(.95); }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .details section { border-left: 4px solid var(--orange); padding-left: 22px; }
+    .details h2, .details h3 { margin: 0 0 8px; font-size: 26px; }
+    .details p { margin: 0; color: var(--muted); }
+    .contact-lines { font-style: normal; }
+    .contact-lines p + p { margin-top: 8px; }
+    footer { padding: 30px clamp(20px, 7vw, 110px); background: #172033; color: #d8e1ec; }
+    footer .content { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer a { color: #fff; }
+    @media (max-width: 820px) {
+      .platform-grid, .story-grid, .details, .resource-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro-inner { padding-right: 210px; }
+      .intro-mascot { width: 190px; }
+      .page-tabs { padding-inline: 20px; }
+      .page-panel { padding-inline: 20px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .topbar nav { width: 100%; justify-content: space-between; }
+      .board-list { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .intro { padding-top: 42px; }
+      .intro-inner { min-height: 500px; padding-right: 0; padding-bottom: 190px; }
+      .intro-mascot { right: -6px; bottom: -46px; width: 210px; }
+      .tabbed-content { min-height: 720px; }
+      .page-tab { padding-inline: 14px; }
+      .page-panel { padding-top: 30px; }
+      .panel-heading-row { grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; }
+      .panel-mascot { width: 110px; height: 140px; }
+      .carousel-caption { grid-template-columns: 1fr; gap: 6px; min-height: 130px; padding: 14px 16px; }
+      .carousel-controls { gap: 10px; padding-inline: 10px; }
+      .carousel-dots { gap: 8px; }
+      .carousel-icon { width: 38px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-slide.is-active, .page-panel.is-active { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" target="_blank" rel="noopener noreferrer" aria-label="在新分頁開啟積木編輯器">
+      <img src="/static/assets/logo.png" alt="兔比積木 TU:bitBlock">
+    </a>
+    <nav aria-label="主要導覽">
+      <a href="/" target="_blank" rel="noopener noreferrer">積木編輯器</a>
+      <a href="/arduino-ide.html" target="_blank" rel="noopener noreferrer">Arduino IDE</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-inner">
+        <h1>兔比積木 TU:bitBlock｜線上程式設計平台</h1>
+        <p class="lead">把積木程式邏輯、C/C++ 程式碼學習與控制板實作放在同一個瀏覽器工作區，從拖曳積木開始，一路完成編譯、USB 燒錄與序列埠觀察。</p>
+        <div class="actions">
+          <a class="action primary" href="/" target="_blank" rel="noopener noreferrer">Tu:bitBlock線上版入口</a>
+          <a class="action" href="/arduino-ide.html" target="_blank" rel="noopener noreferrer">Arduino IDE</a>
+          <a class="action" href="https://drive.google.com/drive/folders/1-yIeO1Y8nycgFLv-6VtKNN_Rkdockg61" target="_blank" rel="noopener noreferrer">下載離線版（限 Windows 系統）</a>
+        </div>
+        <img class="intro-mascot" src="/static/assets/about/tubit-mascot-wave.png" width="1254" height="1254" alt="揮手歡迎的機器兔">
+      </div>
+    </section>
+
+    <section class="tabbed-content" aria-label="介紹內容">
+      <nav class="page-tabbar" aria-label="介紹分頁">
+        <div class="page-tabs" role="tablist" aria-label="切換介紹內容">
+          <button id="tab-preview" class="page-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="product-preview" data-page-tab="preview">操作畫面</button>
+          <button id="tab-features" class="page-tab" type="button" role="tab" aria-selected="false" aria-controls="about-tubitblock" data-page-tab="features" tabindex="-1">平台特色</button>
+          <button id="tab-boards" class="page-tab" type="button" role="tab" aria-selected="false" aria-controls="supported-boards" data-page-tab="boards" tabindex="-1">支援控制板</button>
+          <button id="tab-workflow" class="page-tab" type="button" role="tab" aria-selected="false" aria-controls="workflow" data-page-tab="workflow" tabindex="-1">使用流程</button>
+          <button id="tab-resources" class="page-tab" type="button" role="tab" aria-selected="false" aria-controls="downloads-and-docs" data-page-tab="resources" tabindex="-1">下載與文件</button>
+          <button id="tab-community" class="page-tab" type="button" role="tab" aria-selected="false" aria-controls="community" data-page-tab="community" tabindex="-1">社群與聯絡</button>
+        </div>
+      </nav>
+
+      <section class="page-panel is-active" id="product-preview" role="tabpanel" aria-labelledby="tab-preview" data-page-panel="preview">
+        <div class="section-heading">
+          <h2>操作畫面</h2>
+          <p>從選擇控制板、積木設計到 C/C++ 對照與 Arduino IDE，實際操作畫面一次瀏覽。</p>
+        </div>
+        <div class="product-carousel" data-carousel role="region" aria-roledescription="輪播" aria-label="操作畫面">
+          <div class="carousel-viewport" aria-live="polite" aria-atomic="true">
+            <figure id="carousel-slide-1" class="carousel-slide is-active" data-slide role="group" aria-roledescription="投影片" aria-label="1 / 4">
+              <a class="carousel-image-link" href="/static/assets/about/tubitblock-block-editor.png" target="_blank" rel="noopener noreferrer" aria-label="開啟積木程式設計工作區大圖">
+                <img src="/static/assets/about/tubitblock-block-editor.png" width="1600" height="900" alt="TubitBlock 積木程式設計工作區" fetchpriority="high">
+              </a>
+              <figcaption class="carousel-caption">
+                <span><strong>積木程式設計工作區</strong>拖曳積木、安排角色與舞台，從視覺化流程開始建立程式。</span>
+                <span class="carousel-count">1 / 4</span>
+              </figcaption>
+            </figure>
+            <figure id="carousel-slide-2" class="carousel-slide" data-slide role="group" aria-roledescription="投影片" aria-label="2 / 4" hidden>
+              <a class="carousel-image-link" href="/static/assets/about/tubitblock-board-selection.png" target="_blank" rel="noopener noreferrer" aria-label="開啟控制板選擇畫面大圖">
+                <img src="/static/assets/about/tubitblock-board-selection.png" width="1600" height="900" alt="TubitBlock 控制板選擇畫面" loading="lazy">
+              </a>
+              <figcaption class="carousel-caption">
+                <span><strong>依硬體選擇控制板</strong>從 TU:bit V2、Arduino、ESP32、micro:bit 與 Raspberry Pi Pico 等板型開始。</span>
+                <span class="carousel-count">2 / 4</span>
+              </figcaption>
+            </figure>
+            <figure id="carousel-slide-3" class="carousel-slide" data-slide role="group" aria-roledescription="投影片" aria-label="3 / 4" hidden>
+              <a class="carousel-image-link" href="/static/assets/about/tubitblock-code-serial.png" target="_blank" rel="noopener noreferrer" aria-label="開啟 C/C++ 對照與序列埠畫面大圖">
+                <img src="/static/assets/about/tubitblock-code-serial.png" width="1600" height="900" alt="TubitBlock C/C++ 程式碼對照與序列埠監控" loading="lazy">
+              </a>
+              <figcaption class="carousel-caption">
+                <span><strong>C/C++ 對照與序列埠</strong>開啟程式設計模式，同時查看產生的程式碼與控制板輸出。</span>
+                <span class="carousel-count">3 / 4</span>
+              </figcaption>
+            </figure>
+            <figure id="carousel-slide-4" class="carousel-slide" data-slide role="group" aria-roledescription="投影片" aria-label="4 / 4" hidden>
+              <a class="carousel-image-link" href="/static/assets/about/tubitblock-arduino-ide.png" target="_blank" rel="noopener noreferrer" aria-label="開啟 Arduino IDE 大圖">
+                <img src="/static/assets/about/tubitblock-arduino-ide.png" width="1600" height="900" alt="Arduino IDE 編輯、編譯與序列輸出畫面" loading="lazy">
+              </a>
+              <figcaption class="carousel-caption">
+                <span><strong>Arduino IDE</strong>直接編輯 .ino、.cpp 與 .h，選擇控制板核心後進行編譯與燒錄。</span>
+                <span class="carousel-count">4 / 4</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="tablist" aria-label="選擇操作畫面">
+              <button class="carousel-dot is-active" type="button" role="tab" aria-selected="true" aria-controls="carousel-slide-1" aria-label="第 1 張：積木程式設計工作區" data-slide-index="0"></button>
+              <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-controls="carousel-slide-2" aria-label="第 2 張：控制板選擇" data-slide-index="1"></button>
+              <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-controls="carousel-slide-3" aria-label="第 3 張：C/C++ 與序列埠" data-slide-index="2"></button>
+              <button class="carousel-dot" type="button" role="tab" aria-selected="false" aria-controls="carousel-slide-4" aria-label="第 4 張：Arduino IDE" data-slide-index="3"></button>
+            </div>
+            <div class="carousel-buttons">
+              <button class="carousel-icon" type="button" data-carousel-prev aria-label="上一張" title="上一張"><span aria-hidden="true">←</span></button>
+              <button class="carousel-icon" type="button" data-carousel-pause aria-label="暫停自動輪播" title="暫停自動輪播"><span data-pause-icon aria-hidden="true">Ⅱ</span></button>
+              <button class="carousel-icon" type="button" data-carousel-next aria-label="下一張" title="下一張"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-panel" id="about-tubitblock" role="tabpanel" aria-labelledby="tab-features" data-page-panel="features" hidden>
+        <div class="story-grid">
+          <div>
+            <p class="story-kicker">平台特色</p>
+            <h2>為孩子打造的機器人學習工具</h2>
+          </div>
+          <div class="story-copy">
+            <p>基於 OpenBlock 開源專案延伸開發的 <strong>兔比積木（TU:bitBlock）</strong>，也常簡稱為<strong>兔比</strong>或<strong>TU:bit</strong>，是一套專為國中小學生設計的圖像化程式編輯工具，讓孩子能輕鬆無負擔地進入機器人與程式設計的世界。</p>
+            <p>採用積木式編程介面，支援 Arduino、ESP32 等各式控制板，延續 Scratch 與 OpenBlock 的開放理念，歡迎教學單位與開發者進行二次開發與功能擴充。</p>
+            <p>我們也提供客製化服務，包含控制板支援新增、感測器與各類模組的專屬積木製作。如有特定功能需求，歡迎與我們聯繫。</p>
+          </div>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="platform-grid">
+          <div>
+            <div class="section-heading">
+              <h2>從積木到真實控制板</h2>
+              <p>讓程式邏輯看得懂，也能真正在硬體上執行。</p>
+            </div>
+            <ul class="feature-list">
+              <li><strong>積木工作區：</strong>以 Scratch 式積木組合事件、條件、感測器與馬達控制邏輯。</li>
+              <li><strong>C/C++ 對照：</strong>同步查看積木產生的程式碼，建立文字程式學習基礎。</li>
+              <li><strong>編譯與燒錄：</strong>透過同源 HTTPS 編譯服務與 Web Serial，將程式上傳至相容控制板。</li>
+              <li><strong>序列埠監控：</strong>觀察控制板狀態、感測器數值與程式除錯訊息。</li>
+            </ul>
+          </div>
+          <img src="/external-resources/devices/TUBITV2/assets/TUBITV2.png" alt="TU:bit V2 控制板">
+        </div>
+      </section>
+
+      <section class="page-panel" id="supported-boards" role="tabpanel" aria-labelledby="tab-boards" data-page-panel="boards" hidden>
+        <div class="panel-heading-row">
+          <div class="section-heading">
+            <h2>支援的控制板</h2>
+            <p>除了自有控制板，也能配合多種常見的 Arduino 與教學控制板進行課程與硬體實作。</p>
+          </div>
+          <img class="panel-mascot" src="/static/assets/about/tubit-mascot-point.png" width="1254" height="1254" alt="指向控制板資訊的機器兔" loading="lazy">
+        </div>
+        <div class="board-list">
+          <article class="board-item">
+            <h3>TU:bit V2</h3>
+            <p>主要教育機器人控制板，可搭配馬達、感測器、OLED、伺服馬達與相關機器人套件。</p>
+          </article>
+          <article class="board-item">
+            <h3>Arduino AVR 系列</h3>
+            <p>包含 Arduino Uno、Arduino Nano 與 Arduino Mega 2560，適合基礎電子、腳位控制與 Arduino C/C++ 入門。</p>
+          </article>
+          <article class="board-item">
+            <h3>ESP32 系列</h3>
+            <p>包含 ESP32 Dev Module、ESP32-C3 Dev Module 與 ESP32-C3-02U，可用於 Wi-Fi、藍牙及物聯網專題。</p>
+          </article>
+          <article class="board-item">
+            <h3>其他教學控制板</h3>
+            <p>編輯器也提供 NodeMCU、micro:bit、micro:bit V2 與 Raspberry Pi Pico 等板型入口，方便依課程需求選擇。</p>
+          </article>
+        </div>
+        <p class="support-note"><strong>使用前請注意：</strong>不同控制板可用的積木、即時模式、編譯與燒錄方式可能不同。請先在編輯器中選擇與手上硬體相同的板型，並以該板型當下顯示的功能為準。</p>
+      </section>
+
+      <section class="page-panel" id="workflow" role="tabpanel" aria-labelledby="tab-workflow" data-page-panel="workflow" hidden>
+        <div class="section-heading">
+          <h2>使用流程</h2>
+          <p>從選擇板型到觀察輸出，每一步都在同一個工作區完成。</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>選擇控制板</h3>
+            <p>依手上實體板子選擇相同型號，讓編輯器使用正確的核心與編譯參數。</p>
+          </article>
+          <article class="step">
+            <h3>組合積木</h3>
+            <p>從左側分類拖曳積木，在中央工作區建立控制流程與硬體動作。</p>
+          </article>
+          <article class="step">
+            <h3>連線 USB</h3>
+            <p>透過支援 Web Serial 的桌面瀏覽器選擇 USB Serial（COM）裝置。</p>
+          </article>
+          <article class="step">
+            <h3>編譯、燒錄與觀察</h3>
+            <p>將程式上傳到控制板，再從序列埠視窗確認狀態與感測資料。</p>
+          </article>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="details">
+          <section>
+            <h2>適合哪些使用者？</h2>
+            <p>適合控制板入門、校園 STEAM 教學、教育機器人課程，以及從積木過渡到 Arduino C/C++ 的學習者。</p>
+          </section>
+          <section>
+            <h2>課程與硬體延伸</h2>
+            <p>從基本腳位與感測器開始，可逐步延伸到輪型機器人、機械手臂、手機遙控、馬達擴充與自訂積木等專題。</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-panel" id="downloads-and-docs" role="tabpanel" aria-labelledby="tab-resources" data-page-panel="resources" hidden>
+        <div class="panel-heading-row">
+          <div class="section-heading">
+            <h2>下載與技術文件</h2>
+            <p>依教室網路、電腦管理方式與課程深度，選擇合適的使用方式。</p>
+          </div>
+          <img class="panel-mascot" src="/static/assets/about/tubit-mascot-read.png" width="1254" height="1254" alt="閱讀技術文件的機器兔" loading="lazy">
+        </div>
+        <div class="resource-grid">
+          <section class="resource">
+            <h3>離線版</h3>
+            <p>除了目前的線上編輯器，也提供可下載的離線安裝版。適合教室電腦預先安裝、保留固定版本，或需要在網路不穩定環境中進行課程。請從官方下載資料夾選擇最新的適用版本。</p>
+            <div class="resource-actions">
+              <a class="resource-action" href="https://drive.google.com/drive/folders/1-yIeO1Y8nycgFLv-6VtKNN_Rkdockg61" target="_blank" rel="noopener noreferrer">下載離線版</a>
+              <a class="resource-action secondary" href="https://trgreat.com/tubit-block-scratch/" target="_blank" rel="noopener noreferrer">查看官方軟體介紹</a>
+            </div>
+          </section>
+          <section class="resource docs">
+            <h3>TU Wiki 進階技術文件</h3>
+            <p>TU Wiki 集中整理軟體操作、硬體接線、套件應用與進階開發資訊，可在遇到問題或準備進階課程時查閱。</p>
+            <ul>
+              <li>編譯錯誤、無法上傳、裝置連線與擴充功能更新</li>
+              <li>TU:bit V2 電源、按鈕、OLED、馬達、伺服馬達與 GPIO</li>
+              <li>MTC、OTC、DTC、PPGUN、ATA 機械手臂與 V7RC 套件</li>
+              <li>自訂積木與其他控制板的進階開發</li>
+            </ul>
+            <div class="resource-actions">
+              <a class="resource-action" href="https://trgreat.com/tu-wiki/" target="_blank" rel="noopener noreferrer">開啟 TU Wiki</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-panel" id="community" role="tabpanel" aria-labelledby="tab-community" data-page-panel="community" hidden>
+        <div class="section-heading">
+          <h2>加入使用者社群</h2>
+          <p>和其他教學者、使用者與開發者交流應用方式，也能從開源專案了解後續技術發展。</p>
+        </div>
+        <div class="resource-grid">
+          <section class="resource">
+            <h3>Facebook 教學社群</h3>
+            <p>加入社團交流課程設計、控制板應用、機器人作品與實際教學經驗。</p>
+            <div class="resource-actions">
+              <a class="resource-action" href="https://www.facebook.com/groups/1522381881968850" target="_blank" rel="noopener noreferrer">前往 Facebook 社團</a>
+            </div>
+          </section>
+          <section class="resource github">
+            <h3>GitHub 開源專案</h3>
+            <p>瀏覽 trgreat-tw 的公開程式庫，了解相關專案、原始碼與後續開發內容。</p>
+            <div class="resource-actions">
+              <a class="resource-action" href="https://github.com/trgreat-tw" target="_blank" rel="noopener noreferrer">瀏覽 GitHub 專案</a>
+            </div>
+          </section>
+        </div>
+        <div class="panel-divider"></div>
+        <div id="contact">
+          <div class="section-heading">
+            <h2>公司網站與聯絡資訊</h2>
+            <p>如有控制板支援、專屬積木、課程工具或其他合作需求，歡迎透過以下方式與我們聯繫。</p>
+          </div>
+          <div class="details">
+            <section>
+              <h3>東業創新科技有限公司 X 鴻兔科技</h3>
+              <p>教學工具、控制板應用與客製化開發服務。</p>
+            </section>
+            <section>
+              <h3>官方網站與 E-mail</h3>
+              <address class="contact-lines">
+                <p><strong>官方網站：</strong><a href="https://www.trgreat.com/" target="_blank" rel="noopener noreferrer">www.trgreat.com</a></p>
+                <p><strong>E-mail：</strong><a href="/cdn-cgi/l/email-protection#137b614c6660766153676174617672673d707c7e" target="_blank" rel="noopener noreferrer"><span class="__cf_email__" data-cfemail="a8c0daf7dddbcddae8dcdacfdacdc9dc86cbc7c5">[email&#160;protected]</span></a></p>
+              </address>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="content">
+      <span>兔比積木 TU:bitBlock｜東業創新科技有限公司 X 鴻兔科技</span>
+      <span><a href="/" target="_blank" rel="noopener noreferrer">積木編輯器</a> · <a href="/arduino-ide.html" target="_blank" rel="noopener noreferrer">Arduino IDE</a> · <a href="https://trgreat.com/tubit-block-scratch/" target="_blank" rel="noopener noreferrer">官方介紹</a> · <a href="https://trgreat.com/tu-wiki/" target="_blank" rel="noopener noreferrer">TU Wiki</a> · <a href="https://www.facebook.com/groups/1522381881968850" target="_blank" rel="noopener noreferrer">Facebook 社群</a> · <a href="https://github.com/trgreat-tw" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (() => {
+      const tablist = document.querySelector('[role="tablist"][aria-label="切換介紹內容"]');
+      if (!tablist) return;
+
+      const tabs = Array.from(tablist.querySelectorAll('[data-page-tab]'));
+      const panels = Array.from(document.querySelectorAll('[data-page-panel]'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const aliases = { contact: 'community' };
+
+      const activate = (key, options = {}) => {
+        const activeTab = tabs.find(tab => tab.dataset.pageTab === key) || tabs[0];
+        const activeKey = activeTab.dataset.pageTab;
+        const activePanel = panels.find(panel => panel.dataset.pagePanel === activeKey);
+        if (!activePanel) return;
+
+        tabs.forEach(tab => {
+          const isActive = tab === activeTab;
+          tab.classList.toggle('is-active', isActive);
+          tab.setAttribute('aria-selected', String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+        });
+        panels.forEach(panel => {
+          const isActive = panel === activePanel;
+          panel.hidden = !isActive;
+          panel.classList.toggle('is-active', isActive);
+        });
+
+        if (options.focus) activeTab.focus();
+        if (options.updateHash) {
+          window.history.replaceState(null, '', `#${activePanel.id}`);
+          document.querySelector('.tabbed-content').scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+        document.dispatchEvent(new CustomEvent('about-tab-change', { detail: { key: activeKey } }));
+      };
+
+      const keyFromHash = () => {
+        const id = window.location.hash.slice(1);
+        if (aliases[id]) return aliases[id];
+        const panel = panels.find(item => item.id === id);
+        return panel ? panel.dataset.pagePanel : 'preview';
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab.dataset.pageTab, { updateHash: true }));
+        tab.addEventListener('keydown', event => {
+          let nextIndex = null;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex === null) return;
+          event.preventDefault();
+          activate(tabs[nextIndex].dataset.pageTab, { focus: true, updateHash: true });
+        });
+      });
+      window.addEventListener('hashchange', () => activate(keyFromHash()));
+      activate(keyFromHash());
+    })();
+
+    (() => {
+      const carousel = document.querySelector('[data-carousel]');
+      if (!carousel) return;
+
+      const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
+      const dots = Array.from(carousel.querySelectorAll('[data-slide-index]'));
+      const previousButton = carousel.querySelector('[data-carousel-prev]');
+      const nextButton = carousel.querySelector('[data-carousel-next]');
+      const pauseButton = carousel.querySelector('[data-carousel-pause]');
+      const pauseIcon = carousel.querySelector('[data-pause-icon]');
+      const containingPanel = carousel.closest('[data-page-panel]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeIndex = 0;
+      let timer = null;
+      let userPaused = false;
+
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+      };
+
+      const start = () => {
+        stop();
+        if (reducedMotion || userPaused || document.hidden || (containingPanel && containingPanel.hidden)) return;
+        timer = window.setInterval(() => show(activeIndex + 1), 6500);
+      };
+
+      const show = nextIndex => {
+        activeIndex = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          const isActive = index === activeIndex;
+          slide.hidden = !isActive;
+          slide.classList.toggle('is-active', isActive);
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+        dots.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+      };
+
+      const updatePauseButton = () => {
+        const label = userPaused ? '繼續自動輪播' : '暫停自動輪播';
+        pauseButton.setAttribute('aria-label', label);
+        pauseButton.setAttribute('title', label);
+        pauseIcon.textContent = userPaused ? '▶' : 'Ⅱ';
+      };
+
+      previousButton.addEventListener('click', () => {
+        show(activeIndex - 1);
+        start();
+      });
+      nextButton.addEventListener('click', () => {
+        show(activeIndex + 1);
+        start();
+      });
+      pauseButton.addEventListener('click', () => {
+        userPaused = !userPaused;
+        updatePauseButton();
+        if (userPaused) stop();
+        else start();
+      });
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          show(Number(dot.dataset.slideIndex));
+          start();
+        });
+      });
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', event => {
+        if (!carousel.contains(event.relatedTarget)) start();
+      });
+      carousel.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') {
+          show(activeIndex - 1);
+          start();
+        } else if (event.key === 'ArrowRight') {
+          show(activeIndex + 1);
+          start();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+      document.addEventListener('about-tab-change', () => {
+        if (containingPanel && containingPanel.hidden) stop();
+        else start();
+      });
+
+      show(0);
+      updatePauseButton();
+      start();
+    })();
+  </script>
+</body>
+</html>

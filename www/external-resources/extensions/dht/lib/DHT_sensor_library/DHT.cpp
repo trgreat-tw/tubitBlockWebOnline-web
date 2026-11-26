@@ -61,6 +61,7 @@ DHT::DHT(uint8_t pin, uint8_t type, uint8_t count) {
  *starts. Default is 55 (see function declaration in DHT.h).
  */
 void DHT::begin(uint8_t usec) {
+  _lastReadStatus = READ_NOT_RUN;
   // set up the pins!
   pinMode(_pin, INPUT_PULLUP);
   // Using this value makes sure that millis() - lastreadtime will be
@@ -70,6 +71,18 @@ void DHT::begin(uint8_t usec) {
   DEBUG_PRINT("DHT max clock cycles: ");
   DEBUG_PRINTLN(_maxcycles, DEC);
   pullTime = usec;
+}
+
+const char *DHT::getReadStatusText() const {
+  switch (_lastReadStatus) {
+  case READ_NOT_RUN: return "NOT_READ_YET";
+  case READ_OK: return "OK";
+  case READ_START_LOW_TIMEOUT: return "START_LOW_TIMEOUT";
+  case READ_START_HIGH_TIMEOUT: return "START_HIGH_TIMEOUT";
+  case READ_DATA_TIMEOUT: return "DATA_PULSE_TIMEOUT";
+  case READ_CHECKSUM_FAILED: return "CHECKSUM_FAILED";
+  }
+  return "UNKNOWN";
 }
 
 /*!
@@ -287,11 +300,13 @@ bool DHT::read(bool force) {
     // First expect a low signal for ~80 microseconds followed by a high signal
     // for ~80 microseconds again.
     if (expectPulse(LOW) == TIMEOUT) {
+      _lastReadStatus = READ_START_LOW_TIMEOUT;
       DEBUG_PRINTLN(F("DHT timeout waiting for start signal low pulse."));
       _lastresult = false;
       return _lastresult;
     }
     if (expectPulse(HIGH) == TIMEOUT) {
+      _lastReadStatus = READ_START_HIGH_TIMEOUT;
       DEBUG_PRINTLN(F("DHT timeout waiting for start signal high pulse."));
       _lastresult = false;
       return _lastresult;
@@ -317,6 +332,7 @@ bool DHT::read(bool force) {
     uint32_t lowCycles = cycles[2 * i];
     uint32_t highCycles = cycles[2 * i + 1];
     if ((lowCycles == TIMEOUT) || (highCycles == TIMEOUT)) {
+      _lastReadStatus = READ_DATA_TIMEOUT;
       DEBUG_PRINTLN(F("DHT timeout waiting for pulse."));
       _lastresult = false;
       return _lastresult;
@@ -347,10 +363,12 @@ bool DHT::read(bool force) {
 
   // Check we read 40 bits and that the checksum matches.
   if (data[4] == ((data[0] + data[1] + data[2] + data[3]) & 0xFF)) {
+    _lastReadStatus = READ_OK;
     _lastresult = true;
     return _lastresult;
   } else {
     DEBUG_PRINTLN(F("DHT checksum failure!"));
+    _lastReadStatus = READ_CHECKSUM_FAILED;
     _lastresult = false;
     return _lastresult;
   }

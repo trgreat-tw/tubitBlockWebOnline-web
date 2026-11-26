@@ -1,0 +1,127 @@
+import {assertFitsOta,inspectFirmware} from './ble-ota.js';
+
+const profiles = new Map([
+  [0x400000, {label:'4 MB', options:'PartitionScheme=min_spiffs,FlashSize=4M'}],
+  [0x800000, {label:'8 MB', options:'PartitionScheme=default_8MB,FlashSize=8M'}]
+]);
+
+export function flashProfile(flash) {
+  const profile = profiles.get(flash);
+  if (!profile) throw new Error('此測試版支援 4 MB 和 8 MB 的 TU:bit V2。板子回報的 Flash 容量無法辨識。');
+  return profile;
+}
+
+export function buildCompileRequest(source,{otaHeader,screenHeader,motorStopHeader},version,{flash,config,extensionLibraries}) {
+  const profile = flashProfile(flash);
+  if(!/^online-[a-zA-Z0-9-]{1,32}$/.test(version)) throw new Error('Online 版本字串不正確');
+  if(!/void\s+setup\s*\(/.test(source) || !/void\s+loop\s*\(/.test(source))
+    throw new Error('無法取得完整的 Arduino 程式。請確認程式包含 setup() 和 loop()。');
+  const entry=`#include <Arduino.h>
+#include "TuBitBleOta.h"
+#include "TuBitBootScreen.h"
+#include "TuBitMotorStop.h"
+
+void tubitUserSetup();
+void tubitUserLoop();
+
+// BUTB is active low. BUTA (GPIO0) is the ESP32 serial-download strap.
+constexpr uint8_t otaButtonPin = 2;
+constexpr uint32_t otaHoldMs = 2000;
+TuBitBleOta tubitOtaTransport;
+bool otaMode = false;
+bool startupReady = false;
+
+static bool otaButtonHeld() {
+  pinMode(otaButtonPin, INPUT_PULLUP);
+  delay(5);
+  const uint32_t started = millis();
+  while (digitalRead(otaButtonPin) == LOW) {
+    if (millis() - started >= otaHoldMs) return true;
+    delay(10);
+  }
+  return false;
+}
+
+void setup() {
+  startupReady = TuBitMotorStop::atBoot();
+  if (!startupReady) {
+    Serial.begin(115200);
+    Serial.println("Startup halted: motor brake could not be verified.");
+    return;
+  }
+  otaMode = otaButtonHeld();
+  const bool screenShown = TuBitBootScreen::show(otaMode);
+  if (otaMode) {
+    Serial.begin(115200);
+    tubitOtaTransport.begin("${version}");
+    return;
+  }
+  if (screenShown) delay(250);
+  tubitUserSetup();
+}
+
+void loop() {
+  if (!startupReady) {
+    delay(20);
+    return;
+  }
+  if (otaMode) tubitOtaTransport.poll();
+  else tubitUserLoop();
+  delay(2);
+}
+`;
+  // Macro renaming is isolated in a separate .cpp translation unit.
+  // User code must declare helpers before use, as generated TUbitBlock C++ does.
+  const user='#include <Arduino.h>\n#define setup tubitUserSetup\n#define loop tubitUserLoop\n'+source+'\n';
+  const fqbn = `esp32:esp32:esp32:${profile.options},FlashMode=dio,FlashFreq=40`;
+  return {
+    fqbn, config, extensionLibraries, entryFile:'OTA_Entry.ino',
+    files:[
+      {name:'OTA_Entry.ino',code:entry},
+      {name:'TuBitBleOta.h',code:otaHeader},
+      {name:'TuBitBootScreen.h',code:screenHeader},
+      {name:'TuBitMotorStop.h',code:motorStopHeader},
+      {name:'UserProgram.cpp',code:user}
+    ]
+  };
+}
+
+async function loadHeader(name) {
+  const response=await fetch(new URL(name,import.meta.url));
+  if(!response.ok) throw new Error(`測試頁缺少 ${name}`);
+  return response.text();
+}
+
+export async function compileOnline(source,{endpoint='/compile',log=()=>{},info,params={}}) {
+  const url=new URL(endpoint,location.href);
+  if(!['http:','https:'].includes(url.protocol)) throw new Error('編譯伺服器網址格式錯誤');
+  assertFitsOta(1, info);
+  const profile = flashProfile(info.flash);
+  const [otaHeader,screenHeader,motorStopHeader]=await Promise.all([
+    loadHeader('./TuBitBleOta.h'),loadHeader('./TuBitBootScreen.h'),loadHeader('./TuBitMotorStop.h')
+  ]);
+  const version='online-'+Date.now();
+  const payload=buildCompileRequest(source,{otaHeader,screenHeader,motorStopHeader},version,{
+    flash:info.flash, config:params.config, extensionLibraries:params.extensionLibraries
+  });
+  log(`線上編譯中 · ${profile.label} Flash · OTA 可用 ${info.slot.toLocaleString('en-US')} bytes`);
+  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(300000)});
+  const result=await response.json().catch(()=>null);
+  if (!response.ok || !result?.success) {
+    const detail = [result?.error,result?.details,result?.stderr,result?.output]
+      .filter(value=>typeof value==='string').join('\n');
+    if (/text section exceeds|sketch too big|region .+ overflowed|program storage space|maximum.*application size/i.test(detail)) {
+      throw new Error(`OTA 空間不足：編譯結果超過 ${profile.label} 設定的程式容量。板子 OTA 可用 ${info.slot.toLocaleString('en-US')} bytes。\n${detail}`);
+    }
+    throw new Error(detail || `線上編譯失敗（HTTP ${response.status}）`);
+  }
+  const candidates=Object.entries(result.artifacts??{}).filter(([name])=>
+    /\.bin$/i.test(name) && !/(bootloader|boot_app0|partitions|merged|with_bootloader)/i.test(name));
+  if(candidates.length!==1) throw new Error('編譯結果無法唯一識別 application .bin，已停止');
+  const bytes=Uint8Array.from(atob(candidates[0][1]),c=>c.charCodeAt(0));
+  assertFitsOta(bytes.length,info);
+  const image=await inspectFirmware(bytes);
+  log(`線上編譯完成：${bytes.length.toLocaleString()} bytes，版本 ${version}`);
+  return {bytes,manifest:{protocol:1,product:'TUbitV2',...image,version}};
+}

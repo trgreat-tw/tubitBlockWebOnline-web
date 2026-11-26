@@ -1,0 +1,9 @@
+{
+  "base": "Adafruit DHT sensor library 1.4.7",
+  "upstreamCommit": "f7d625462e6033f373e51f8c67f88fc429535b47",
+  "testVersion": "1.4.7-webtest.1",
+  "scope": "Temporary Web diagnostics only; not a GitHub release",
+  "changes": ["Expose last acquisition status without serial side effects", "Record response/data timeout and checksum failure stages"],
+  "readValuesAndWireProtocolChanged": false,
+  "hardwareValidated": false
+}

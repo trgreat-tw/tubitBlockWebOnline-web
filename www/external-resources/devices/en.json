@@ -1,0 +1,148 @@
+[
+    {
+        "isOrdered": true,
+        "name": "TU:bit V2",
+        "deviceId": "tubitv2_esp32",
+        "manufactor": "鴻兔科技",
+        "learnMore": "https://www.trgreat.com/",
+        "typeList": [
+            "arduino"
+        ],
+        "type": "arduino",
+        "iconURL": "devices/TUBITV2/assets/TUBITV2.png",
+        "description": "The control board specially developed for educational robots manufactured by Trgreat.",
+        "featured": true,
+        "disabled": false,
+        "bluetoothRequired": false,
+        "serialportRequired": true,
+        "pnpidList": [
+            "USB\\VID_10C4&PID_EA60",
+            "USB\\VID_1A86&PID_7523"
+        ],
+        "connectionIconURL": "devices/TUBITV2/assets/TUBITV2-illustration.svg",
+        "connectionSmallIconURL": "devices/TUBITV2/assets/TUBITV2-small.svg",
+        "programMode": [
+            "upload"
+        ],
+        "defaultProgramMode": "upload",
+        "defaultBaudRate": "115200",
+        "programLanguage": [
+            "block",
+            "c"
+        ],
+        "tags": [
+            "kit"
+        ],
+        "helpLink": ""
+    },
+    {
+        "isOrdered": true,
+        "name": "TU:bit V2",
+        "deviceId": "tubitv2_arduinoEsp32",
+        "manufactor": "鴻兔科技",
+        "learnMore": "https://www.trgreat.com/",
+        "typeList": [
+            "arduino"
+        ],
+        "type": "arduino",
+        "iconURL": "devices/TUBITV2/assets/TUBITV2.png",
+        "description": "The control board specially developed for educational robots manufactured by Trgreat.",
+        "featured": true,
+        "disabled": false,
+        "bluetoothRequired": false,
+        "serialportRequired": true,
+        "pnpidList": [
+            "USB\\VID_10C4&PID_EA60",
+            "USB\\VID_1A86&PID_7523"
+        ],
+        "connectionIconURL": "devices/TUBITV2/assets/TUBITV2-illustration.svg",
+        "connectionSmallIconURL": "devices/TUBITV2/assets/TUBITV2-small.svg",
+        "programMode": [
+            "realtime",
+            "upload"
+        ],
+        "defaultProgramMode": "upload",
+        "defaultBaudRate": "115200",
+        "programLanguage": [
+            "block",
+            "c"
+        ],
+        "tags": [
+            "kit"
+        ],
+        "helpLink": "",
+        "deviceExtensions": [
+            "tubitv2",
+            "tubitv2var",
+            "tubitv2b",
+            "tubitv2o",
+            "tubitv2m",
+            "tubitv2sm"
+        ],
+        "deviceExtensionsCompatible": "arduinoEsp32",
+        "hide": true
+    },
+    {
+        "isOrdered": true,
+        "name": "TU:bit V2",
+        "deviceId": "tubitv2_microPythonEsp32",
+        "manufactor": "鴻兔科技",
+        "learnMore": "https://www.trgreat.com/",
+        "typeList": [
+            "arduino"
+        ],
+        "type": "arduino",
+        "iconURL": "devices/TUBITV2/assets/TUBITV2.png",
+        "description": "The control board specially developed for educational robots manufactured by Trgreat.",
+        "featured": true,
+        "disabled": false,
+        "bluetoothRequired": false,
+        "serialportRequired": true,
+        "pnpidList": [
+            "USB\\VID_10C4&PID_EA60",
+            "USB\\VID_1A86&PID_7523"
+        ],
+        "connectionIconURL": "devices/TUBITV2/assets/TUBITV2-illustration.svg",
+        "connectionSmallIconURL": "devices/TUBITV2/assets/TUBITV2-small.svg",
+        "programMode": [
+            "upload"
+        ],
+        "defaultProgramMode": "upload",
+        "defaultBaudRate": "115200",
+        "programLanguage": [
+            "block",
+            "c"
+        ],
+        "tags": [
+            "kit"
+        ],
+        "helpLink": "",
+        "deviceExtensions": [],
+        "deviceExtensionsCompatible": "microPythonEsp32",
+        "hide": true
+    },
+    {
+        "deviceId": "arduinoUno"
+    },
+    {
+        "deviceId": "arduinoNano"
+    },
+    {
+        "deviceId": "arduinoMega2560"
+    },
+    {
+        "deviceId": "arduinoEsp32"
+    },
+    {
+        "deviceId": "arduinoEsp8266NodeMCU"
+    },
+    {
+        "deviceId": "microbit"
+    },
+    {
+        "deviceId": "microbitV2"
+    },
+    {
+        "deviceId": "arduinoRaspberryPiPico"
+    }
+]

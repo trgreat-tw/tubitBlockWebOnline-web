@@ -19,6 +19,7 @@ window.Stk500WebFlasher = class {
         this.manager = manager;
         this.port = manager.port;
         this.log = logCallback;
+        this.lastSyncErrors = [];
 
         // 常數表
         this.STK_OK = 0x10;
@@ -49,7 +50,13 @@ window.Stk500WebFlasher = class {
      * 清空目前的 Shared Buffer (消除上次指令的可能殘留字節)
      */
     _drainBuffer() {
-        window._stk500_rxBuffer = [];
+        if (!Array.isArray(window._stk500_rxBuffer)) {
+            window._stk500_rxBuffer = [];
+            return 0;
+        }
+        const drainedCount = window._stk500_rxBuffer.length;
+        window._stk500_rxBuffer.splice(0, drainedCount);
+        return drainedCount;
     }
 
     /**
@@ -69,22 +76,27 @@ window.Stk500WebFlasher = class {
     /**
      * 第一步：透過 DTR/RTS 下降沿來 Reset 觸發 Optiboot 進入 Bootloader 模式
      */
-    async reset() {
+    async reset({ initial = true } = {}) {
         this.log("[STK500] 透過 DTR/RTS 觸發硬體 Reset...");
+
+        this._drainBuffer();
 
         // 1. 確保為高電位 (Inactive/釋放)
         await this.port.setSignals({ dataTerminalReady: false, requestToSend: false });
-        await new Promise(r => setTimeout(r, 100));
+        if (initial) {
+            // 與 AVRDUDE Arduino programmer 的初始釋放時間一致。
+            await new Promise(r => setTimeout(r, 250));
+        }
 
         // 2. 觸發 Reset (下降沿, LOW)
         await this.port.setSignals({ dataTerminalReady: true, requestToSend: true });
-        await new Promise(r => setTimeout(r, 100)); // 拉長重置時間，確保放電完全
 
-        // 3. 釋放 Reset (回到高電位)
+        // 3. 立即釋放 Reset。Web Serial 的兩次 control transfer 會形成短脈衝，
+        //    避免原本 100ms 的長時間 assert 吃掉 Optiboot 握手視窗。
         await this.port.setSignals({ dataTerminalReady: false, requestToSend: false });
 
-        // 等待 Optiboot 開機完成。提高延遲至 500ms 以確保穩定
-        await new Promise(r => setTimeout(r, 500));
+        // AVRDUDE 在釋放 Reset 後約等 100ms 即開始同步。
+        await new Promise(r => setTimeout(r, 100));
         this._drainBuffer();
     }
 
@@ -93,19 +105,25 @@ window.Stk500WebFlasher = class {
      * 並自動拋棄過程中的任何雜訊 (如連續的 0x00 或殘留數據)
      */
     async _getInsyncOk(timeoutMs = 1000) {
-        let startTime = Date.now();
+        const deadline = Date.now() + timeoutMs;
         let gotInSync = false;
-        let trashBytes = [];
+        let everSawInSync = false;
+        let receivedCount = 0;
+        const recentBytes = [];
 
-        while (Date.now() - startTime < timeoutMs) {
-            if (window._stk500_rxBuffer.length > 0) {
-                let b = window._stk500_rxBuffer.shift();
+        while (true) {
+            // 先處理已進入 buffer 的資料，再判斷 deadline，避免計時器
+            // 排程延遲時將已抵達的 0x14 0x10 誤判為超時。
+            while (window._stk500_rxBuffer.length > 0) {
+                const b = window._stk500_rxBuffer.shift();
+                receivedCount++;
+                recentBytes.push(b);
+                if (recentBytes.length > 32) recentBytes.shift();
 
                 if (!gotInSync) {
                     if (b === this.STK_INSYNC) {
                         gotInSync = true;
-                    } else {
-                        trashBytes.push(b);
+                        everSawInSync = true;
                     }
                 } else {
                     if (b === this.STK_OK) {
@@ -114,17 +132,27 @@ window.Stk500WebFlasher = class {
                         // 連續 0x14，保持狀態
                     } else {
                         gotInSync = false;
-                        trashBytes.push(this.STK_INSYNC, b);
                     }
                 }
-            } else {
-                await new Promise(r => setTimeout(r, 5));
             }
+
+            if (Date.now() >= deadline) break;
+            await new Promise(r => setTimeout(r, 5));
         }
 
-        // 失敗時輸出最近收到的雜訊內容，利於診斷
-        let trashInfo = trashBytes.length > 0 ? ` (最後雜訊: [${trashBytes.slice(-15).map(x => this._toHex(x)).join(' ')}])` : "";
-        throw new Error(`超時未收到 InSync/OK${trashInfo}`);
+        let detail;
+        if (receivedCount === 0) {
+            detail = '；本次收到 0 bytes';
+        } else if (everSawInSync) {
+            detail = `；收到 ${receivedCount} bytes，曾收到 InSync 但未完成 OK`;
+        } else {
+            detail = `；收到 ${receivedCount} bytes (最後資料: [${recentBytes.slice(-15).map(x => this._toHex(x)).join(' ')}])`;
+        }
+        const error = new Error(`超時未收到 InSync/OK${detail}`);
+        error.receivedCount = receivedCount;
+        error.sawInSync = everSawInSync;
+        error.recentBytes = recentBytes.slice();
+        throw error;
     }
 
     /**
@@ -132,20 +160,50 @@ window.Stk500WebFlasher = class {
      */
     async sync(maxRetries = 15) {
         this.log("[STK500] 開始嘗試握手 (STK_GET_SYNC)...");
+        this.lastSyncErrors = [];
+        this._drainBuffer();
 
         for (let attempt = 1; attempt <= maxRetries; attempt++) {
             try {
-                this._drainBuffer();
+                if (attempt > 1) {
+                    this.log(`[STK500] 第 ${attempt} 次握手前重新觸發 Reset...`);
+                    await this.reset({ initial: false });
+                }
                 await this._write([this.STK_GET_SYNC, this.CRC_EOP]);
-                await this._getInsyncOk(200);
+                // 保留 250ms 排程餘裕，避免剛好在 500ms 到達的有效回應
+                // 因瀏覽器 timer / serial callback 先後順序而被誤判為超時。
+                await this._getInsyncOk(750);
                 this.log(`[STK500] 握手成功 (Attempt ${attempt})！`);
                 return;
             } catch (e) {
-                // 忽略單次同步失敗，稍作等待後重試
-                await new Promise(r => setTimeout(r, 50));
+                const message = e && e.message ? e.message : String(e);
+                this.lastSyncErrors.push({
+                    attempt,
+                    message,
+                    receivedCount: Number(e && e.receivedCount) || 0,
+                    sawInSync: Boolean(e && e.sawInSync),
+                    recentBytes: Array.isArray(e && e.recentBytes) ? e.recentBytes.slice() : []
+                });
+                this.log(`[STK500] 握手失敗 (Attempt ${attempt}/${maxRetries}): ${message}`);
+                await new Promise(r => setTimeout(r, 20));
             }
         }
-        throw new Error("[STK500] 無法與 Arduino 取得同步 (Sync Timeout)");
+        const lastMessage = this.lastSyncErrors.length
+            ? this.lastSyncErrors[this.lastSyncErrors.length - 1].message
+            : '未收到回應';
+        const totalReceived = this.lastSyncErrors.reduce((sum, item) => sum + item.receivedCount, 0);
+        const everSawInSync = this.lastSyncErrors.some(item => item.sawInSync);
+        let diagnosis;
+        if (totalReceived === 0) {
+            diagnosis = `全部 ${maxRetries} 次握手共收到 0 bytes，請確認序列埠、USB 資料線、D0/D1/RESET 接線與 Nano Bootloader 版本`;
+        } else if (everSawInSync) {
+            diagnosis = `共收到 ${totalReceived} bytes，曾收到 InSync 但回應不完整`;
+        } else {
+            diagnosis = `共收到 ${totalReceived} bytes 但無有效 InSync，請確認 115200/57600 與 Bootloader 版本是否相符`;
+        }
+        const error = new Error(`[STK500] 無法與 Arduino 取得同步 (Sync Timeout)；${diagnosis}；最後錯誤：${lastMessage}`);
+        error.attemptErrors = this.lastSyncErrors.slice();
+        throw error;
     }
 
     /**
@@ -236,6 +294,10 @@ window.Stk500WebFlasher = class {
      */
     async flashHexContent(hexText) {
         try {
+            if (!this.manager.isOpen || !this.manager.reader || !this.manager.writer
+                || !this.port || !this.port.readable || !this.port.writable) {
+                throw new Error("[STK500] 序列埠讀寫通道未就緒，請重新連線後再試");
+            }
             this.manager.enableFlashingMode();
 
             // 0. 解析 Hex
@@ -270,12 +332,16 @@ window.Stk500WebFlasher = class {
             this.log("[STK500] 燒錄完成！");
 
         } catch (e) {
-            this.log(`[STK500] 燒錄中斷發生命誤: ${e.message}`);
+            this.log(`[STK500] 燒錄中斷發生錯誤: ${e.message}`);
             throw e;
         } finally {
             // 解除背景攔截，將 Port 拉高重開機
             this.manager.disableFlashingMode();
-            await this.port.setSignals({ dataTerminalReady: true, requestToSend: true });
+            try {
+                await this.port.setSignals({ dataTerminalReady: true, requestToSend: true });
+            } catch (cleanupError) {
+                this.log(`[STK500] 警告：燒錄後無法更新 DTR/RTS：${cleanupError.message}`);
+            }
         }
     }
 

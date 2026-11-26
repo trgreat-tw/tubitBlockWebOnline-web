@@ -22,7 +22,7 @@ function registerScratchExtension () {
     /**
      * Scratch 3.0 extension for interacting with DeepSeek.
      */
-    class TUbitBlockDeepseekBlocks {
+    class OpenBlockDeepseekBlocks {
         /**
          * The ID of the extension.
          * @return {string} The extension ID
@@ -377,7 +377,7 @@ function registerScratchExtension () {
         }
     }
 
-    return TUbitBlockDeepseekBlocks;
+    return OpenBlockDeepseekBlocks;
 }
 
 exports = registerScratchExtension;

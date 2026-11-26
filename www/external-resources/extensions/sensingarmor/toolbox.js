@@ -3,7 +3,7 @@
 /* eslint-disable require-jsdoc */
 function registerToolboxs () {
     return `
-<category name="%{BKY_SENSORARMOR_CATEGORY}" id="SENSORARMOR_CATEGORY" colour="#0768eb" secondaryColour="#0768eb" iconURI="../external-resources/extensions/sensingarmor/assets/sensorarmor.png">
+<category name="%{BKY_SENSORARMOR_CATEGORY}" id="SENSORARMOR_CATEGORY" colour="#0768eb" secondaryColour="#0768eb">
     
     <block type="sensorarmor_init" id="sensorarmor_init"></block>
     <sep gap="36"/>

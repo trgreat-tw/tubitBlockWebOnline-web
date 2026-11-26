@@ -1,0 +1,1890 @@
+[
+  {
+    "name": "ESP32多工任務",
+    "extensionId": "tubittask",
+    "iconURL": "extensions/ESP32_TASK/assets/task.png",
+    "description": "實現ESP32的多任務管理與功能平行處理。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/ESP32_TASK/blocks.js",
+    "generator": "extensions/ESP32_TASK/generator.js",
+    "toolbox": "extensions/ESP32_TASK/toolbox.js",
+    "translations": "extensions/ESP32_TASK/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "夏普紅外傳感器",
+    "extensionId": "sharpIR",
+    "iconURL": "extensions/ESP32sharpIR/assets/sharpIR.png",
+    "description": "基於三角測量原理的紅外測距傳感器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/ESP32sharpIR/blocks.js",
+    "generator": "extensions/ESP32sharpIR/generator.js",
+    "toolbox": "extensions/ESP32sharpIR/toolbox.js",
+    "translations": "extensions/ESP32sharpIR/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "AI類神經網路",
+    "extensionId": "tubitv2MLLL",
+    "iconURL": "extensions/ML/assets/AI.png",
+    "description": "AI人工智慧。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/ML/blocks.js",
+    "generator": "extensions/ML/generator.js",
+    "toolbox": "extensions/ML/toolbox.js",
+    "translations": "extensions/ML/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "PS3 Controller",
+    "extensionId": "ps3_controller",
+    "iconURL": "extensions/PS3/assets/ps3.png",
+    "description": "使用 ESP32 連接 PS3 手把。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/PS3/blocks.js",
+    "generator": "extensions/PS3/generator.js",
+    "toolbox": "extensions/PS3/toolbox.js",
+    "translations": "extensions/PS3/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "PS4 Controller",
+    "extensionId": "ps4_controller",
+    "iconURL": "extensions/PS4/assets/ps4.png",
+    "description": "使用 ESP32 連接 PS4 手把。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "YC",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/PS4/blocks.js",
+    "generator": "extensions/PS4/generator.js",
+    "toolbox": "extensions/PS4/toolbox.js",
+    "translations": "extensions/PS4/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "機械手臂套件",
+    "extensionId": "tubitv2atarm",
+    "iconURL": "extensions/TUBITV2_ATARM/assets/atarm.png",
+    "description": "適用於 TuBit V2 M/OTC 機器人套件的機械手臂控制",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_ATARM/blocks.js",
+    "generator": "extensions/TUBITV2_ATARM/generator.js",
+    "toolbox": "extensions/TUBITV2_ATARM/toolbox.js",
+    "translations": "extensions/TUBITV2_ATARM/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 BUTTON",
+    "extensionId": "tubitv2b",
+    "iconURL": "extensions/TUBITV2_BUTTON/assets/TUBITV2.jpg",
+    "description": "For TU:bit V2 Control board.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_BUTTON/blocks.js",
+    "generator": "extensions/TUBITV2_BUTTON/generator.js",
+    "toolbox": "extensions/TUBITV2_BUTTON/toolbox.js",
+    "translations": "extensions/TUBITV2_BUTTON/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 DTC 雙輪機器人套件",
+    "extensionId": "tubitv2dtc",
+    "iconURL": "extensions/TUBITV2_DTC/assets/dtcv1.png",
+    "description": "用於控制DTC雙輪循跡機器人的圖形化控制積木。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_DTC/blocks.js",
+    "generator": "extensions/TUBITV2_DTC/generator.js",
+    "toolbox": "extensions/TUBITV2_DTC/toolbox.js",
+    "translations": "extensions/TUBITV2_DTC/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 MOTOR",
+    "extensionId": "tubitv2m",
+    "iconURL": "extensions/TUBITV2_MOTOR/assets/TUBITV2.jpg",
+    "description": "For TUBIT V2 Control board.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_MOTOR/blocks.js?v=20261002-resetenc1",
+    "generator": "extensions/TUBITV2_MOTOR/generator.js?v=20261030-initguard-214004",
+    "toolbox": "extensions/TUBITV2_MOTOR/toolbox.js?v=20261003-101659",
+    "translations": "extensions/TUBITV2_MOTOR/translations.js?v=20261030-initguard-214004",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 MTC V3 機器人套件",
+    "extensionId": "tubitv2mtc",
+    "iconURL": "extensions/TUBITV2_MTC/assets/mtcv2.png",
+    "description": "MTC麥克納姆輪機器人控制積木.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_MTC/blocks.js?v=20261014-234800",
+    "generator": "extensions/TUBITV2_MTC/generator.js?v=20261030-initguard-214004",
+    "toolbox": "extensions/TUBITV2_MTC/toolbox.js?v=20261014-234800",
+    "translations": "extensions/TUBITV2_MTC/translations.js?v=20261030-initguard-214004",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 OLED",
+    "extensionId": "tubitv2o",
+    "iconURL": "extensions/TUBITV2_OLED/assets/TUBITV2_OLED.jpg",
+    "description": "For TU:bit V2 Control board.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_OLED/blocks.js",
+    "generator": "extensions/TUBITV2_OLED/generator.js",
+    "toolbox": "extensions/TUBITV2_OLED/toolbox.js",
+    "translations": "extensions/TUBITV2_OLED/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 OTC V2 機器人套件",
+    "extensionId": "tubitv2otc",
+    "iconURL": "extensions/TUBITV2_OTC/assets/otcv2.png",
+    "description": "OTC全向輪機器人套件專用積木。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_OTC/blocks.js",
+    "generator": "extensions/TUBITV2_OTC/generator.js",
+    "toolbox": "extensions/TUBITV2_OTC/toolbox.js",
+    "translations": "extensions/TUBITV2_OTC/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "乒乓球發射器套件",
+    "extensionId": "tubitv2ppgun",
+    "iconURL": "extensions/TUBITV2_PPGUN/assets/ppgun.png",
+    "description": "適用於 TuBit V2 M/OTC 機器人套件的乒乓球發射器控制",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_PPGUN/blocks.js",
+    "generator": "extensions/TUBITV2_PPGUN/generator.js",
+    "toolbox": "extensions/TUBITV2_PPGUN/toolbox.js",
+    "translations": "extensions/TUBITV2_PPGUN/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TuIRAlign IR 靠牆校正",
+    "extensionId": "tubitv2tuiralign",
+    "version": "2.0.3",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "iconURL": "extensions/TUBITV2_TuIRAlign/assets/tuir.png",
+    "description": "適用 TuBit V2 OTC/MTC 機器人的 IR 靠牆校正控制，已更新 TuIRAlign v2.0 功能。",
+    "featured": true,
+    "blocks": "extensions/TUBITV2_TuIRAlign/blocks.js?v=20261006-213803",
+    "generator": "extensions/TUBITV2_TuIRAlign/generator.js?v=20261030-initguard-214004",
+    "toolbox": "extensions/TUBITV2_TuIRAlign/toolbox.js?v=20261006-213803",
+    "translations": "extensions/TUBITV2_TuIRAlign/translations.js?v=20261030-initguard-214004",
+    "library": "extensions/TUBITV2_TuIRAlign/lib",
+    "official": true,
+    "tags": [
+      "kit"
+    ],
+    "helpLink": "",
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技"
+  },
+  {
+    "name": "TUBIT V2 SERVO MOTOR",
+    "extensionId": "tubitv2sm",
+    "iconURL": "extensions/TUBITV2_SERVOMOTOR/assets/TUBITV2.jpg",
+    "description": "For TU:bit V2 Control board.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_SERVOMOTOR/blocks.js",
+    "generator": "extensions/TUBITV2_SERVOMOTOR/generator.js",
+    "toolbox": "extensions/TUBITV2_SERVOMOTOR/toolbox.js",
+    "translations": "extensions/TUBITV2_SERVOMOTOR/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TUBIT V2 SET",
+    "extensionId": "tubitv2",
+    "iconURL": "extensions/TUBITV2_SET/assets/TUBITV2.jpg",
+    "description": "For TU:bit V2 Control board.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/TUBITV2_SET/blocks.js",
+    "generator": "extensions/TUBITV2_SET/generator.js",
+    "toolbox": "extensions/TUBITV2_SET/toolbox.js",
+    "translations": "extensions/TUBITV2_SET/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "Proximity, Light, RGB, and Gesture Sensor which uses an I2C interface.",
+    "extensionId": "apds9960",
+    "iconURL": "extensions/apds9960/assets/apds9960.png",
+    "description": "使用 I2C 接口的接近、燈光、RGB和手勢傳感器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/apds9960/blocks.js",
+    "generator": "extensions/apds9960/generator.js",
+    "toolbox": "extensions/apds9960/toolbox.js",
+    "translations": "extensions/apds9960/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "arduinoDeviceDemo",
+    "extensionId": "arduinoDeviceDemo",
+    "iconURL": "extensions/arduinoDeviceDemo/",
+    "description": "",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "TUbitBlock",
+    "supportDevice": [
+      "deviceDemo_arduinoEsp32"
+    ],
+    "blocks": "extensions/arduinoDeviceDemo/blocks.js",
+    "generator": "extensions/arduinoDeviceDemo/generator.js",
+    "toolbox": "extensions/arduinoDeviceDemo/toolbox.js",
+    "translations": "extensions/arduinoDeviceDemo/translations.js",
+    "hide": true
+  },
+  {
+    "name": "陣列",
+    "extensionId": "tubitv2array",
+    "iconURL": "extensions/array/assets/TUBITV2.jpg",
+    "description": "建立用於處理各種型別陣列的積木。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/array/blocks.js",
+    "generator": "extensions/array/generator.js",
+    "toolbox": "extensions/array/toolbox.js",
+    "translations": "extensions/array/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "BLYNK IOT",
+    "extensionId": "tubitv2blynk",
+    "iconURL": "extensions/blynk/assets/tubitv2blynk.png",
+    "description": "透過 BLYNK 架設物聯網",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/blynk/blocks.js",
+    "generator": "extensions/blynk/generator.js",
+    "toolbox": "extensions/blynk/toolbox.js",
+    "translations": "extensions/blynk/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "BNO055 感測器",
+    "extensionId": "tubitv2bno055",
+    "iconURL": "extensions/bno055/assets/tubitv2bno055.png",
+    "description": "提供翻滾、俯仰與偏航角的姿態感測器",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/bno055/blocks.js",
+    "generator": "extensions/bno055/generator.js",
+    "toolbox": "extensions/bno055/toolbox.js",
+    "translations": "extensions/bno055/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "中文 TTS",
+    "extensionId": "chineseTTS",
+    "iconURL": "extensions/chineseTTS/assets/chineseTTS.png",
+    "description": "基於 SYN6288 的語音合成模塊, 支持中文、英文字母以及數字。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/chineseTTS/blocks.js",
+    "generator": "extensions/chineseTTS/generator.js",
+    "toolbox": "extensions/chineseTTS/toolbox.js",
+    "translations": "extensions/chineseTTS/translations.js",
+    "tags": [
+      "actuator"
+    ]
+  },
+  {
+    "name": "多任務調度器",
+    "extensionId": "cooperativeScheduler",
+    "iconURL": "extensions/cooperativeScheduler/assets/cooperativeScheduler.png",
+    "description": "使 Arduino 可以運行多個任務。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560"
+    ],
+    "blocks": "extensions/cooperativeScheduler/blocks.js",
+    "generator": "extensions/cooperativeScheduler/generator.js",
+    "toolbox": "extensions/cooperativeScheduler/toolbox.js",
+    "translations": "extensions/cooperativeScheduler/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "DeepSeek",
+    "extensionId": "deepseek",
+    "iconURL": "extensions/deepseek/assets/deepseek.png",
+    "description": "允許用戶與 DeepSeek 聊天，實現互動和智能對話。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "translations": "extensions/deepseek/translations.js",
+    "main": "extensions/deepseek/main.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "DHT 傳感器",
+    "extensionId": "dht",
+    "iconURL": "extensions/dht/assets/dht.png",
+    "description": "DHT 溫濕度傳感器模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32",
+      "tubitv2_microPythonEsp32"
+    ],
+    "blocks": "extensions/dht/blocks.js?v=20261031-dhtesp-1",
+    "generator": "extensions/dht/generator.js?v=20261031-dhtesp-1",
+    "toolbox": "extensions/dht/toolbox.js?v=20261031-dhtesp-1",
+    "translations": "extensions/dht/translations.js?v=20261031-dhtesp-1",
+    "tags": [
+      "sensor"
+    ],
+    "library": "extensions/dht/lib"
+  },
+  {
+    "name": "DS18B20 傳感器",
+    "extensionId": "ds18b20",
+    "iconURL": "extensions/ds18b20/assets/ds18b20.png",
+    "description": "基於 DS18B20 的單總線數字溫度傳感器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/ds18b20/blocks.js",
+    "generator": "extensions/ds18b20/generator.js",
+    "toolbox": "extensions/ds18b20/toolbox.js",
+    "translations": "extensions/ds18b20/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "8位數碼管",
+    "extensionId": "eightDigitDisplay",
+    "iconURL": "extensions/eightDigitDisplay/assets/eightDigitDisplay.png",
+    "description": "基於 MAX7219 的8位數碼管。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/eightDigitDisplay/blocks.js",
+    "generator": "extensions/eightDigitDisplay/generator.js",
+    "toolbox": "extensions/eightDigitDisplay/toolbox.js",
+    "translations": "extensions/eightDigitDisplay/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "8x8點陣屏",
+    "extensionId": "eitghtTimesEightMatirxDisplay",
+    "iconURL": "extensions/eitghtTimesEightMatirxDisplay/assets/eitghtTimesEightMatirxDisplay.png",
+    "description": "基於MAX7219的8x8點陣屏。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/eitghtTimesEightMatirxDisplay/blocks.js",
+    "generator": "extensions/eitghtTimesEightMatirxDisplay/generator.js",
+    "toolbox": "extensions/eitghtTimesEightMatirxDisplay/toolbox.js",
+    "translations": "extensions/eitghtTimesEightMatirxDisplay/translations.js",
+    "tags": [
+      "display"
+    ],
+    "version": "1.1.0",
+    "library": "extensions/eitghtTimesEightMatirxDisplay/lib"
+  },
+  {
+    "name": "超聲波",
+    "extensionId": "espUltrasonic",
+    "iconURL": "extensions/espUltrasonic/assets/ultrasonic.png",
+    "description": "標準的超聲波測距傳感器模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "microPythonEsp32",
+      "microPythonEsp8266"
+    ],
+    "blocks": "extensions/espUltrasonic/blocks.js",
+    "generator": "extensions/espUltrasonic/generator.js",
+    "toolbox": "extensions/espUltrasonic/toolbox.js",
+    "translations": "extensions/espUltrasonic/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "ESP-NOW",
+    "extensionId": "tubitv2_espnow",
+    "iconURL": "extensions/espnow/assets/espnow.png",
+    "description": "與其他 EPS32 通訊",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/espnow/blocks.js",
+    "generator": "extensions/espnow/generator.js",
+    "toolbox": "extensions/espnow/toolbox.js",
+    "translations": "extensions/espnow/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "火焰感測器",
+    "extensionId": "tubitv2flamesensor",
+    "iconURL": "extensions/flame/assets/tubitv2flamesensor.png",
+    "description": "偵測周遭的火焰",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/flame/blocks.js",
+    "generator": "extensions/flame/generator.js",
+    "toolbox": "extensions/flame/toolbox.js",
+    "translations": "extensions/flame/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "4位時鐘數碼管",
+    "extensionId": "fourDigitClockDisplay",
+    "iconURL": "extensions/fourDigitClockDisplay/assets/fourDigitClockDisplay.png",
+    "description": "基於 TM1637 的4位時鐘數碼管。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/fourDigitClockDisplay/blocks.js",
+    "generator": "extensions/fourDigitClockDisplay/generator.js",
+    "toolbox": "extensions/fourDigitClockDisplay/toolbox.js",
+    "translations": "extensions/fourDigitClockDisplay/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "霍爾感測器",
+    "extensionId": "tubitv2hallsensor",
+    "iconURL": "extensions/hall/assets/tubitv2hallsensor.png",
+    "description": "感測周遭的磁場變化",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/hall/blocks.js",
+    "generator": "extensions/hall/generator.js",
+    "toolbox": "extensions/hall/toolbox.js",
+    "translations": "extensions/hall/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "HR_MEB馬達擴展板",
+    "extensionId": "hrmeb",
+    "iconURL": "extensions/hr_meb/assets/hrmeb.png",
+    "description": "HR_MEB ESP32 馬達擴展板",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/hr_meb/blocks.js",
+    "generator": "extensions/hr_meb/generator.js",
+    "toolbox": "extensions/hr_meb/toolbox.js",
+    "translations": "extensions/hr_meb/translations.js",
+    "tags": [
+      "shield"
+    ]
+  },
+  {
+    "name": "HuskyLens AI (哈士奇)",
+    "extensionId": "tubitv2husky",
+    "iconURL": "extensions/huskylens/assets/huskylens.png",
+    "description": "HuskyLens 人工智慧影像辨識模組。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/huskylens/blocks.js",
+    "generator": "extensions/huskylens/generator.js",
+    "toolbox": "extensions/huskylens/toolbox.js",
+    "translations": "extensions/huskylens/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "插入源代碼",
+    "extensionId": "insertSourceCode",
+    "iconURL": "extensions/insertSourceCode/assets/insertSourceCode.png",
+    "description": "將源代碼直接插入積木中，讓專業用戶可以實現一些更高級的功能。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/insertSourceCode/blocks.js",
+    "generator": "extensions/insertSourceCode/generator.js",
+    "toolbox": "extensions/insertSourceCode/toolbox.js",
+    "translations": "extensions/insertSourceCode/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "紅外遙控接收器",
+    "extensionId": "irRemoteReceiver",
+    "iconURL": "extensions/irRemoteReceiver/assets/irRemoteReceiver.png",
+    "description": "接收並解碼紅外載波中的數據。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/irRemoteReceiver/blocks.js",
+    "generator": "extensions/irRemoteReceiver/generator.js",
+    "toolbox": "extensions/irRemoteReceiver/toolbox.js",
+    "translations": "extensions/irRemoteReceiver/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "紅外線感測器",
+    "extensionId": "tubitv2irprox",
+    "iconURL": "extensions/irprox/assets/tubitv2irprox.png",
+    "description": "發射與接收紅外線反饋以感測距離",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/irprox/blocks.js",
+    "generator": "extensions/irprox/generator.js",
+    "toolbox": "extensions/irprox/toolbox.js",
+    "translations": "extensions/irprox/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "馬達控制",
+    "extensionId": "l298n",
+    "iconURL": "extensions/l298n/assets/motorControl.png",
+    "description": "使用 MA 與 MB 兩個可輸出腳位控制單顆直流馬達。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "Liang",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/l298n/blocks.js",
+    "generator": "extensions/l298n/generator.js",
+    "toolbox": "extensions/l298n/toolbox.js",
+    "translations": "extensions/l298n/translations.js",
+    "tags": [
+      "actuator"
+    ],
+    "version": "2.0.1",
+    "library": "extensions/l298n/lib"
+  },
+  {
+    "name": "1602 液晶顯示器",
+    "extensionId": "lcd",
+    "iconURL": "extensions/lcd/assets/lcd.png",
+    "description": "基於 I2C 總線的1602液晶顯示器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/lcd/blocks.js",
+    "generator": "extensions/lcd/generator.js",
+    "toolbox": "extensions/lcd/toolbox.js",
+    "translations": "extensions/lcd/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "光照感測器",
+    "extensionId": "tubitv2lightsensor",
+    "iconURL": "extensions/light/assets/tubitv2lightsensor.png",
+    "description": "感測周圍的光線",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/light/blocks.js",
+    "generator": "extensions/light/generator.js",
+    "toolbox": "extensions/light/toolbox.js",
+    "translations": "extensions/light/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "MAX30102 傳感器",
+    "extensionId": "max30102",
+    "iconURL": "extensions/max30102/assets/max30102.png",
+    "description": "基於 MAX30102 的血氧心跳探測模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/max30102/blocks.js",
+    "generator": "extensions/max30102/generator.js",
+    "toolbox": "extensions/max30102/toolbox.js",
+    "translations": "extensions/max30102/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "MAX6675 模塊",
+    "extensionId": "max6675",
+    "iconURL": "extensions/max6675/assets/max6675.png",
+    "description": "基於 MAX6675 的 K 型熱電偶溫度測量模塊，可測量範圍為 0 ~ 1024℃",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/max6675/blocks.js",
+    "generator": "extensions/max6675/generator.js",
+    "toolbox": "extensions/max6675/toolbox.js",
+    "translations": "extensions/max6675/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "MFRC-522 模塊",
+    "extensionId": "mfrc522",
+    "iconURL": "extensions/mfrc522/assets/mfrc522.png",
+    "description": "使用 SPI 接口的 13.56MHz 射頻識別模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/mfrc522/blocks.js",
+    "generator": "extensions/mfrc522/generator.js",
+    "toolbox": "extensions/mfrc522/toolbox.js",
+    "translations": "extensions/mfrc522/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "更多註釋",
+    "extensionId": "moreComments",
+    "iconURL": "extensions/moreComments/assets/moreComments.png",
+    "description": "讓你能夠以積木塊的形式添加註釋來增加程序的可讀性。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/moreComments/blocks.js",
+    "generator": "extensions/moreComments/generator.js",
+    "toolbox": "extensions/moreComments/toolbox.js",
+    "translations": "extensions/moreComments/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "MPU6050 陀螺儀",
+    "extensionId": "mpu6050",
+    "iconURL": "extensions/mpu6050/assets/mpu6050.png",
+    "description": "基於 MPU6050 的6軸姿態陀螺儀。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/mpu6050/blocks.js",
+    "generator": "extensions/mpu6050/generator.js",
+    "toolbox": "extensions/mpu6050/toolbox.js",
+    "translations": "extensions/mpu6050/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "MQ2感測器",
+    "extensionId": "tubitv2mq2",
+    "iconURL": "extensions/mq2/assets/tubitv2mq2.png",
+    "description": "偵測氣體濃度",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/mq2/blocks.js",
+    "generator": "extensions/mq2/generator.js",
+    "toolbox": "extensions/mq2/toolbox.js",
+    "translations": "extensions/mq2/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "2.4G RF transceiver module.",
+    "extensionId": "nrf24l01",
+    "iconURL": "extensions/nrf24l01/assets/nrf24l01.png",
+    "description": "2.4G 無線射頻傳輸模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/nrf24l01/blocks.js",
+    "generator": "extensions/nrf24l01/generator.js",
+    "toolbox": "extensions/nrf24l01/toolbox.js",
+    "translations": "extensions/nrf24l01/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "I2C oled display based on SSD1306 drivers.",
+    "extensionId": "oled",
+    "iconURL": "extensions/oled/assets/OLED.png",
+    "description": "基於 SSD1306 驅動的 I2C oled 顯示屏。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/oled/blocks.js",
+    "generator": "extensions/oled/generator.js",
+    "toolbox": "extensions/oled/toolbox.js",
+    "translations": "extensions/oled/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "OpenAI",
+    "extensionId": "openai",
+    "iconURL": "extensions/openai/assets/openai.png",
+    "description": "允許用戶與OpenAI聊天，實現互動和智能對話。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "translations": "extensions/openai/translations.js",
+    "main": "extensions/openai/main.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "無源蜂鳴器",
+    "extensionId": "passiveBuzzer",
+    "iconURL": "extensions/passiveBuzzer/assets/passiveBuzzer.png",
+    "description": "不同於有源蜂鳴器，無源蜂鳴器可以用來播放不同音調的聲音和播放鈴聲。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/passiveBuzzer/blocks.js",
+    "generator": "extensions/passiveBuzzer/generator.js",
+    "toolbox": "extensions/passiveBuzzer/toolbox.js",
+    "translations": "extensions/passiveBuzzer/translations.js",
+    "main": "extensions/passiveBuzzer/main.js",
+    "tags": [
+      "actuator"
+    ]
+  },
+  {
+    "name": "PCA9685 模塊",
+    "extensionId": "pca9685",
+    "iconURL": "extensions/pca9685/assets/pca9685.png",
+    "description": "基於 PCA9685 的16通道 PWM 驅動模塊, 使用 I2C 總線進行通訊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/pca9685/blocks.js",
+    "generator": "extensions/pca9685/generator.js",
+    "toolbox": "extensions/pca9685/toolbox.js",
+    "translations": "extensions/pca9685/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "PID Control",
+    "extensionId": "tubitv2pid",
+    "iconURL": "extensions/pid/assets/pid.png",
+    "description": "PID Control.",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/pid/blocks.js",
+    "generator": "extensions/pid/generator.js",
+    "toolbox": "extensions/pid/toolbox.js",
+    "translations": "extensions/pid/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "PS2 無線手把",
+    "extensionId": "ps2",
+    "iconURL": "extensions/ps2/assets/ps2.png",
+    "description": "使用4根信號線的 PS2 無線手把。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/ps2/blocks.js",
+    "generator": "extensions/ps2/generator.js",
+    "toolbox": "extensions/ps2/toolbox.js",
+    "translations": "extensions/ps2/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "人體紅外線感測器",
+    "extensionId": "tubitv2pyro",
+    "iconURL": "extensions/pyro/assets/tubitv2pyro.png",
+    "description": "偵測人體放出的紅外線",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/pyro/blocks.js",
+    "generator": "extensions/pyro/generator.js",
+    "toolbox": "extensions/pyro/toolbox.js",
+    "translations": "extensions/pyro/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "RGB LED 燈條",
+    "extensionId": "rgbLedStrip",
+    "iconURL": "extensions/rgbLedStrip/assets/rgbLedStrip.png",
+    "description": "基於單總線的 RGB LED 的單個像素或燈條。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/rgbLedStrip/blocks.js",
+    "generator": "extensions/rgbLedStrip/generator.js",
+    "toolbox": "extensions/rgbLedStrip/toolbox.js",
+    "translations": "extensions/rgbLedStrip/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "SD卡模塊",
+    "extensionId": "sdCard",
+    "iconURL": "extensions/sdCard/assets/sdCard.png",
+    "description": "在SD卡中保存和讀取你的數據。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/sdCard/blocks.js",
+    "generator": "extensions/sdCard/generator.js",
+    "toolbox": "extensions/sdCard/toolbox.js",
+    "translations": "extensions/sdCard/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "感測裝甲",
+    "extensionId": "sensorarmor",
+    "iconURL": "extensions/sensingarmor/assets/sensorarmor.png",
+    "description": "偵測觸碰力道、偵測乒乓球射擊",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/sensingarmor/blocks.js",
+    "generator": "extensions/sensingarmor/generator.js",
+    "toolbox": "extensions/sensingarmor/toolbox.js",
+    "translations": "extensions/sensingarmor/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "舵機",
+    "extensionId": "servo",
+    "iconURL": "extensions/servo/assets/servo.png",
+    "description": "讓 Microbit 可以控制普通的舵機。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "microbit",
+      "microbitV2"
+    ],
+    "blocks": "extensions/servo/blocks.js",
+    "generator": "extensions/servo/generator.js",
+    "toolbox": "extensions/servo/toolbox.js",
+    "translations": "extensions/servo/translations.js",
+    "tags": [
+      "actuator"
+    ]
+  },
+  {
+    "name": "夏普紅外傳感器",
+    "extensionId": "sharpIR",
+    "iconURL": "extensions/sharpIR/assets/sharpIR.png",
+    "description": "基於三角測量原理的紅外測距傳感器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/sharpIR/blocks.js",
+    "generator": "extensions/sharpIR/generator.js",
+    "toolbox": "extensions/sharpIR/toolbox.js",
+    "translations": "extensions/sharpIR/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "七段顯示器",
+    "extensionId": "shiftDigitDisplay",
+    "iconURL": "extensions/shiftDigitDisplay/assets/shiftDigitDisplay.png",
+    "description": "使用動態掃描方式顯示的基於 74HC595 的顯示器。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/shiftDigitDisplay/blocks.js",
+    "generator": "extensions/shiftDigitDisplay/generator.js",
+    "toolbox": "extensions/shiftDigitDisplay/toolbox.js",
+    "translations": "extensions/shiftDigitDisplay/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "軟件串口",
+    "extensionId": "softwareSerial",
+    "iconURL": "extensions/softwareSerialport/assets/softwareSerial.png",
+    "description": "使 Arduino 可以使用其他數字口進行串口通信。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/softwareSerialport/blocks.js",
+    "generator": "extensions/softwareSerialport/generator.js",
+    "toolbox": "extensions/softwareSerialport/toolbox.js",
+    "translations": "extensions/softwareSerialport/translations.js",
+    "tags": [
+      "other"
+    ]
+  },
+  {
+    "name": "聲音感測器",
+    "extensionId": "tubitv2sonudsensor",
+    "iconURL": "extensions/sound/assets/tubitv2sonudsensor.png",
+    "description": "感測周遭的聲音",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HUNG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/sound/blocks.js",
+    "generator": "extensions/sound/generator.js",
+    "toolbox": "extensions/sound/toolbox.js",
+    "translations": "extensions/sound/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "Color sensor module based on TCS3200.",
+    "extensionId": "tcs3200",
+    "iconURL": "extensions/tcs3200/assets/tcs3200.png",
+    "description": "基於 TCS3200 的顏色傳感器模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560"
+    ],
+    "blocks": "extensions/tcs3200/blocks.js",
+    "generator": "extensions/tcs3200/generator.js",
+    "toolbox": "extensions/tcs3200/toolbox.js",
+    "translations": "extensions/tcs3200/translations.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "TCS3472 RGB顏色感測模組",
+    "extensionId": "tubitv2tcs3472",
+    "iconURL": "extensions/tcs3472/assets/tcs3472.png",
+    "description": "RGB顏色感測模組..",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/tcs3472/blocks.js",
+    "generator": "extensions/tcs3472/generator.js",
+    "toolbox": "extensions/tcs3472/toolbox.js",
+    "translations": "extensions/tcs3472/translations.js",
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "U8g2 is a general graphics library for multiple screens, which is suitable for LCD (base on ST7920) or OLED (base on SSD1306) screens.",
+    "extensionId": "u8g2",
+    "iconURL": "extensions/u8g2/assets/u8g2.png",
+    "description": "U8g2 是一個適配多種屏幕的通用圖形庫，適用於 LCD（基於ST7920）或 OLED（基於SSD1306）屏幕。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "ArthurZheng",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp8266",
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/u8g2/blocks.js",
+    "generator": "extensions/u8g2/generator.js",
+    "toolbox": "extensions/u8g2/toolbox.js",
+    "translations": "extensions/u8g2/translations.js",
+    "tags": [
+      "display"
+    ]
+  },
+  {
+    "name": "超聲波",
+    "extensionId": "ultrasonic",
+    "iconURL": "extensions/ultrasonic/assets/ultrasonic.png",
+    "description": "標準的超聲波測距傳感器模塊。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "Liang",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "arduinoEsp8266"
+    ],
+    "blocks": "extensions/ultrasonic/blocks.js",
+    "generator": "extensions/ultrasonic/generator.js",
+    "toolbox": "extensions/ultrasonic/toolbox.js",
+    "translations": "extensions/ultrasonic/translations.js",
+    "main": "extensions/ultrasonic/main.js",
+    "tags": [
+      "sensor"
+    ]
+  },
+  {
+    "name": "V7RC 遙控APP",
+    "extensionId": "tubitv2v7rc",
+    "iconURL": "extensions/v7rc/assets/v7rc.png",
+    "description": "透過V7RC APP使用BLE/WIFI無線控制",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技 / YC",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/v7rc/blocks.js",
+    "generator": "extensions/v7rc/generator.js",
+    "toolbox": "extensions/v7rc/toolbox.js",
+    "translations": "extensions/v7rc/translations.js",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "name": "多變數型別",
+    "extensionId": "tubitv2var",
+    "iconURL": "extensions/variable/assets/TUBITV2.jpg",
+    "description": "建立更多型別變數與字串轉換、分割等。",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "HONG TU 鴻兔科技",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/variable/blocks.js",
+    "generator": "extensions/variable/generator.js",
+    "toolbox": "extensions/variable/toolbox.js",
+    "translations": "extensions/variable/translations.js",
+    "hide": true,
+    "tags": [
+      "kit"
+    ]
+  },
+  {
+    "name": "TYC 8路馬達擴展板",
+    "extensionId": "tyc8",
+    "iconURL": "extensions/tyc8motors/assets/tyc8.png",
+    "description": "TYC ESP32 8路馬達擴展板",
+    "featured": true,
+    "disabled": false,
+    "collaborator": "DongW X HONG TU",
+    "supportDevice": [
+      "arduinoEsp32"
+    ],
+    "blocks": "extensions/tyc8motors/blocks.js",
+    "generator": "extensions/tyc8motors/generator.js",
+    "toolbox": "extensions/tyc8motors/toolbox.js",
+    "translations": "extensions/tyc8motors/translations.js",
+    "tags": [
+      "shield"
+    ],
+    "library": "extensions/tyc8motors/lib",
+    "official": true,
+    "helpLink": "https://www.trgreat.com"
+  },
+  {
+    "name": "Джойстик XY",
+    "description": "Блоки Arduino / ESP32 для модуля «Джойстик XY».",
+    "extensionId": "kitJoystick",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitJoystick/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitJoystick/blocks.js",
+    "generator": "extensions/kitJoystick/generator.js",
+    "toolbox": "extensions/kitJoystick/toolbox.js",
+    "translations": "extensions/kitJoystick/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-023",
+    "library": "extensions/kitJoystick/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Светодиод RGB",
+    "description": "Блоки Arduino / ESP32 для модуля «Светодиод RGB».",
+    "extensionId": "kitRGB",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitRGB/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitRGB/blocks.js",
+    "generator": "extensions/kitRGB/generator.js?v=20261030-rgb-231523",
+    "toolbox": "extensions/kitRGB/toolbox.js",
+    "translations": "extensions/kitRGB/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/",
+    "library": "extensions/kitRGB/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Реле",
+    "description": "Блоки Arduino / ESP32 для модуля «Реле».",
+    "extensionId": "kitRelay",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitRelay/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitRelay/blocks.js",
+    "generator": "extensions/kitRelay/generator.js",
+    "toolbox": "extensions/kitRelay/toolbox.js",
+    "translations": "extensions/kitRelay/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/",
+    "library": "extensions/kitRelay/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Датчик касания",
+    "description": "Блоки Arduino / ESP32 для модуля «Датчик касания».",
+    "extensionId": "kitTouch",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitTouch/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitTouch/blocks.js",
+    "generator": "extensions/kitTouch/generator.js",
+    "toolbox": "extensions/kitTouch/toolbox.js",
+    "translations": "extensions/kitTouch/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-036",
+    "library": "extensions/kitTouch/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Датчик температуры",
+    "description": "Блоки Arduino / ESP32 для модуля «Датчик температуры».",
+    "extensionId": "kitTemperature",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitTemperature/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitTemperature/blocks.js",
+    "generator": "extensions/kitTemperature/generator.js",
+    "toolbox": "extensions/kitTemperature/toolbox.js",
+    "translations": "extensions/kitTemperature/translations.js",
+    "library": "extensions/kitTemperature/lib",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-013",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Активный / пассивный зуммер",
+    "description": "Блоки Arduino / ESP32 для модуля «Активный / пассивный зуммер».",
+    "extensionId": "kitBuzzer",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitBuzzer/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitBuzzer/blocks.js?v=20261030-three-223921",
+    "generator": "extensions/kitBuzzer/generator.js?v=20261030-three-223921",
+    "toolbox": "extensions/kitBuzzer/toolbox.js?v=20261030-three-223921",
+    "translations": "extensions/kitBuzzer/translations.js?v=20261030-three-223921",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/",
+    "library": "extensions/kitBuzzer/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Поворотный энкодер",
+    "description": "Блоки Arduino / ESP32 для модуля «Поворотный энкодер».",
+    "extensionId": "ky040",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/ky040/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/ky040/blocks.js?v=20261030-three-223921",
+    "generator": "extensions/ky040/generator.js?v=20261030-three-223921",
+    "toolbox": "extensions/ky040/toolbox.js",
+    "translations": "extensions/ky040/translations.js?v=20261030-three-223921",
+    "library": "extensions/ky040/lib",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://github.com/trgreat-tw/tubitblock-ext",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Кнопка",
+    "description": "Блоки Arduino / ESP32 для модуля «Кнопка».",
+    "extensionId": "kitButton",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitButton/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitButton/blocks.js",
+    "generator": "extensions/kitButton/generator.js",
+    "toolbox": "extensions/kitButton/toolbox.js",
+    "translations": "extensions/kitButton/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-004",
+    "library": "extensions/kitButton/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "ИК-датчик линии",
+    "description": "Блоки Arduino / ESP32 для модуля «ИК-датчик линии».",
+    "extensionId": "kitLine",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitLine/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitLine/blocks.js",
+    "generator": "extensions/kitLine/generator.js",
+    "toolbox": "extensions/kitLine/toolbox.js",
+    "translations": "extensions/kitLine/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-033",
+    "library": "extensions/kitLine/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Датчик пульса",
+    "description": "Блоки Arduino / ESP32 для модуля «Датчик пульса».",
+    "extensionId": "kitHeartbeat",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitHeartbeat/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitHeartbeat/blocks.js",
+    "generator": "extensions/kitHeartbeat/generator.js",
+    "toolbox": "extensions/kitHeartbeat/toolbox.js",
+    "translations": "extensions/kitHeartbeat/translations.js",
+    "library": "extensions/kitHeartbeat/lib",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-039",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Датчик наклона / ртутный / геркон",
+    "description": "Блоки Arduino / ESP32 для модуля «Датчик наклона / ртутный / геркон».",
+    "extensionId": "kitSwitch",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitSwitch/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitSwitch/blocks.js",
+    "generator": "extensions/kitSwitch/generator.js",
+    "toolbox": "extensions/kitSwitch/toolbox.js",
+    "translations": "extensions/kitSwitch/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-021",
+    "library": "extensions/kitSwitch/lib",
+    "collaborator": "TubitBlock Community"
+  },
+  {
+    "name": "Оптический датчик прерывания",
+    "description": "Блоки Arduino / ESP32 для модуля «Оптический датчик прерывания».",
+    "extensionId": "kitLightGate",
+    "version": "1.2.0",
+    "supportDevice": [
+      "arduinoUno",
+      "arduinoNano",
+      "arduinoLeonardo",
+      "arduinoMega2560",
+      "arduinoEsp32",
+      "tubitv2_esp32",
+      "tubitv2_arduinoEsp32"
+    ],
+    "author": "TubitBlock Community",
+    "iconURL": "extensions/kitLightGate/assets/module.svg",
+    "featured": true,
+    "disabled": false,
+    "blocks": "extensions/kitLightGate/blocks.js",
+    "generator": "extensions/kitLightGate/generator.js",
+    "toolbox": "extensions/kitLightGate/toolbox.js",
+    "translations": "extensions/kitLightGate/translations.js",
+    "tags": [
+      "sensor"
+    ],
+    "helpLink": "https://sensorkit.joy-it.net/en/sensors/ky-010",
+    "library": "extensions/kitLightGate/lib",
+    "collaborator": "TubitBlock Community"
+  }
+]

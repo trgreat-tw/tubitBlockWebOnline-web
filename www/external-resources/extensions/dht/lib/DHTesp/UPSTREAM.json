@@ -1,0 +1,64 @@
+{
+  "repository": "https://github.com/beegee-tokyo/DHTesp",
+  "tag": "1.19",
+  "version": "1.19",
+  "commit": "b27100ac25cfc02244eaaa0f6b8ee8a225b37896",
+  "url": "https://codeload.github.com/beegee-tokyo/DHTesp/zip/b27100ac25cfc02244eaaa0f6b8ee8a225b37896",
+  "archiveSHA256": "b34dcce2670f3e52d0b94a2964fb6a1926d1d49825e4b46ff9f9bdab7d0a1ba8",
+  "archivedByUpstream": true,
+  "sourceModified": false,
+  "files": [
+    {
+      "file": "DHTesp.cpp",
+      "sha256": "98c86a410b8fad1e68d40b0828f9e5fd832f78a11ca622e085899a0542e88913"
+    },
+    {
+      "file": "DHTesp.h",
+      "sha256": "956e40a59ba104453c1271c25bfd1acddc7328a83ae33d51454a109a7927d2b1"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "b98fbb37db5b23bc5cfdcd16793206a5a7120a7b01f75374e5e0888376e4691c"
+    },
+    {
+      "file": "README.md",
+      "sha256": "268b0857fcdb8d2d95351fe1f4fd3fa670efb294c9a59bc458885f4ede1828b7"
+    },
+    {
+      "file": "examples/DHT_ESP32/.esp8266.test.skip",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "examples/DHT_ESP32/DHT_ESP32.ino",
+      "sha256": "183080fd9b1c0fc0acad3dc3b3ed4faad237705c4a474251cc45b5bdd58a287f"
+    },
+    {
+      "file": "examples/DHT_ESP8266/.esp32.test.skip",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "examples/DHT_ESP8266/DHT_ESP8266.ino",
+      "sha256": "5951092a40f1fee2203d734e80e87e1c3d355700af0aaf11a9581f4a193ee66b"
+    },
+    {
+      "file": "examples/DHT_Multi_ESP32/.esp8266.test.skip",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "examples/DHT_Multi_ESP32/DHT_Multi_ESP32.ino",
+      "sha256": "c4f87325979f55b29cec3e22678a1b5d397f336778e3e287e3ab75746b1db008"
+    },
+    {
+      "file": "keywords.txt",
+      "sha256": "c6b8ec23110852fc8b5c2ebc1307f247e76c8f51011686abb400ea980d0ec9f2"
+    },
+    {
+      "file": "library.json",
+      "sha256": "a4dfdab1670628be3721184a5460e65f963801c1db5500e11ad99dfa6e9a4d7f"
+    },
+    {
+      "file": "library.properties",
+      "sha256": "898e09e8ef2651070071d1a8382137468b0e403f13738b6d3236e0264aed8e37"
+    }
+  ]
+}

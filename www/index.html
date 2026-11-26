@@ -4,10 +4,65 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TubitBlock Web</title>
+    <title>兔比積木 TU:bitBlock｜線上積木程式設計與控制板燒錄</title>
+    <meta name="description" content="兔比積木（TU:bitBlock，亦稱兔比、TU:bit）是線上積木程式設計與控制板開發平台，支援 Arduino、ESP32、C/C++ 對照、線上編譯、USB 燒錄及序列埠監控。">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <meta name="application-name" content="兔比積木 TU:bitBlock">
+    <meta name="theme-color" content="#4d97ff">
+    <link rel="canonical" href="https://tubitblock.trgreat.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:site_name" content="兔比積木 TU:bitBlock">
+    <meta property="og:title" content="兔比積木 TU:bitBlock｜線上積木程式設計">
+    <meta property="og:description" content="使用兔比積木完成 Arduino、ESP32 控制板程式，對照 C/C++ 程式碼，並進行線上編譯、USB 燒錄與序列埠監控。">
+    <meta property="og:url" content="https://tubitblock.trgreat.com/">
+    <meta property="og:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
+    <meta property="og:image:alt" content="兔比積木 TU:bitBlock Logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="兔比積木 TU:bitBlock｜線上積木程式設計">
+    <meta name="twitter:description" content="兔比積木提供 Arduino、ESP32 積木程式設計、C/C++ 對照、線上編譯燒錄與序列埠監控。">
+    <meta name="twitter:image" content="https://tubitblock.trgreat.com/static/assets/logo.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "兔比積木 TU:bitBlock",
+        "alternateName": ["兔比積木", "兔比", "TU:bit", "TU:bitBlock", "TubitBlock"],
+        "url": "https://tubitblock.trgreat.com/",
+        "description": "兔比積木（TU:bitBlock）是以積木程式設計為核心的線上控制板開發平台，提供 C/C++ 程式碼對照、線上編譯、USB 燒錄與序列埠監控。",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "browserRequirements": "使用支援 Web Serial 的瀏覽器可直接連線控制板",
+        "inLanguage": "zh-TW",
+        "isAccessibleForFree": true,
+        "image": "https://tubitblock.trgreat.com/static/assets/logo.png",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TWD"
+        },
+        "featureList": [
+            "積木程式設計",
+            "C/C++ 程式碼對照",
+            "線上編譯與 USB 燒錄",
+            "序列埠監控",
+            "Arduino IDE 編輯模式"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "兔比積木 TU:bitBlock",
+        "alternateName": ["兔比積木", "兔比", "TU:bit", "TU:bitBlock", "TubitBlock"],
+        "url": "https://tubitblock.trgreat.com/",
+        "inLanguage": "zh-TW"
+    }
+    </script>
     <style>
         body {
             background-color: #4D97FF;
@@ -26,20 +81,29 @@
         }
     </style>
     <!-- Electron shim: provides browser-compatible stubs for ipcRenderer, fs, path, etc. -->
-    <script src="electron-shim.js?v=8"></script>
+    <script src="electron-shim.js?v=20261017-default-project-name-1"></script>
     <script src="code-editor-clipboard.js?v=20261031-code-editor-select-all-1"></script>
     <!-- Web Serial Flasher 模組 -->
-    <script src="web-flasher/SerialManager.js"></script>
-    <script src="web-flasher/Stk500WebFlasher.js"></script>
+    <script src="web-flasher/SerialManager.js?v=20260930-stk500-sync-1"></script>
+    <script src="web-flasher/Stk500WebFlasher.js?v=20260930-stk500-sync-1"></script>
     <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
-    <script src="web-flasher/Esp32WebFlasher.js"></script>
-    <script src="web-flasher/LinkIntersector.js"></script>
+    <script src="web-flasher/ble-ota-0.3.3/Esp32WebFlasher.js"></script>
+    <link rel="stylesheet" href="web-flasher/ble-ota-0.3.3/connection.css">
+    <script type="module" src="web-flasher/ble-ota-0.3.3/connection.js"></script>
+    <script src="web-flasher/ble-ota-0.3.3/LinkIntersector.js"></script>
 </head>
 
 <body>
     <div id="app">
-        <p class="splash">TubitBlock Web is loading...</p>
+        <p class="splash">兔比積木 TU:bitBlock 線上程式設計平台載入中...</p>
     </div>
+    <noscript>
+        <main>
+            <h1>兔比積木 TU:bitBlock 線上積木程式設計平台</h1>
+            <p>兔比積木需要 JavaScript 才能開啟積木編輯、控制板編譯、燒錄與序列埠監控功能。</p>
+            <p><a href="/about-tubitblock.html">閱讀兔比積木 TU:bitBlock 平台說明</a></p>
+        </main>
+    </noscript>
     <script src="renderer.js"></script>
     <script>
         // 初始化 serialManager 供攔截器使用
