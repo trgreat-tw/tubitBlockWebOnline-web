@@ -1,0 +1,197 @@
+[class*="connection-modal_header_"]:has(.tubit-ble-switch) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+[class*="connection-modal_header_"]:has(.tubit-ble-switch) > [class*="modal_header-item_"] {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: .25rem .65rem;
+}
+[class*="connection-modal_header_"]:has(.tubit-ble-switch) > [class*="modal_header-item-title_"] {
+  justify-content: center;
+  padding-inline: .2rem;
+  white-space: nowrap;
+}
+[class*="connection-modal_header_"]:has(.tubit-ble-switch) [class*="modal_header-image_"] {
+  width: clamp(1.85rem, 9vw, 3.5rem);
+  height: auto;
+  margin-inline-end: .35rem;
+}
+
+.tubit-ble-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  align-self: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 1rem;
+  padding: .4rem .55rem;
+  margin-inline-start: .2rem;
+  background: #075a4e;
+  color: #fff;
+  font-family: inherit;
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tubit-ble-switch:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.tubit-ble-switch:disabled {
+  cursor: default;
+}
+.tubit-ota-header-actions {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+.tubit-ota-install {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: .4rem;
+  padding: .42rem .55rem;
+  background: #fff;
+  color: #075a4e;
+  font: 600 .76rem / 1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tubit-ota-install::after {
+  content: "";
+  width: .32rem;
+  height: .32rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-.08rem) rotate(45deg);
+}
+.tubit-ota-install[aria-expanded="true"]::after {
+  transform: translateY(.08rem) rotate(225deg);
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-install:not([hidden])) [class*="modal_header-image_"] {
+  width: 2.5rem;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-install:not([hidden])) > [class*="modal_header-item-help_"] {
+  padding-inline: .4rem;
+}
+.tubit-ota-install-panel {
+  padding: .65rem .8rem;
+  background: #f0faf7;
+  color: #16483e;
+  font: .8rem / 1.5 system-ui, sans-serif;
+}
+.tubit-ota-install-panel p {
+  margin: 0 0 .5rem;
+}
+.tubit-ota-install-panel .tubit-ota-install-status {
+  margin: .35rem 0 0;
+}
+.tubit-ota-install-panel progress {
+  width: 100%;
+  accent-color: #087561;
+  margin-top: .5rem;
+}
+.tubit-ota-install-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.tubit-ota-install-controls select,
+.tubit-ota-install-controls button {
+  border: 1px solid #9bbfb4;
+  border-radius: .35rem;
+  padding: .4rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.tubit-ota-install-controls button {
+  background: #075a4e;
+  color: #fff;
+  cursor: pointer;
+}
+.tubit-ota-install-controls button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+.tubit-ota-install:focus-visible,
+.tubit-ota-install-panel :focus-visible {
+  outline: 2px solid #134d92;
+  outline-offset: 2px;
+}
+.tubit-ota-install-error {
+  color: #86291e;
+}
+.tubit-ota-install[hidden],
+.tubit-ota-install-panel[hidden],
+.tubit-ota-install-panel [hidden] {
+  display: none;
+}
+.tubit-ble-track {
+  display: inline-flex;
+  align-items: center;
+  width: 1.6rem;
+  height: .92rem;
+  border-radius: 1rem;
+  padding: .12rem;
+  box-sizing: border-box;
+  background: #55756e;
+}
+.tubit-ble-track::before {
+  content: "";
+  width: .66rem;
+  height: .66rem;
+  border-radius: 50%;
+  background: #fff;
+}
+.tubit-ble-switch[aria-checked="true"] .tubit-ble-track {
+  justify-content: flex-end;
+  background: #087fdb;
+}
+.tubit-ble-hint {
+  margin: 0;
+  padding: .5rem .8rem;
+  font: .8rem/1.5 system-ui, sans-serif;
+  color: #16483e;
+  background: #e7f7f1;
+}
+.tubit-ble-hint-error {
+  background: #fff0df;
+  color: #783815;
+}
+@media (max-width: 520px) {
+  [class*="connection-modal_modal-content_"] {
+    max-width: calc(100vw - 1rem);
+  }
+  [class*="connection-modal_header_"]:has(.tubit-ble-switch) > [class*="modal_header-item_"] {
+    padding-inline: .4rem;
+  }
+  [class*="connection-modal_header_"]:has(.tubit-ota-install:not([hidden])) {
+    height: auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 3.125rem auto;
+  }
+  [class*="connection-modal_header_"]:has(.tubit-ota-install:not([hidden])) > .tubit-ota-header-actions {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding-bottom: .45rem;
+  }
+  [class*="connection-modal_header_"]:has(.tubit-ota-install:not([hidden])) > [class*="modal_header-item-close_"] {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+@media (max-width: 380px) {
+  [class*="connection-modal_header_"]:has(.tubit-ble-switch) [class*="modal_header-item-help_"] [class*="button_content_"] {
+    display: none;
+  }
+}

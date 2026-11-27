@@ -87,10 +87,10 @@
     <script src="web-flasher/SerialManager.js?v=20260930-stk500-sync-1"></script>
     <script src="web-flasher/Stk500WebFlasher.js?v=20260930-stk500-sync-1"></script>
     <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
-    <script src="web-flasher/ble-ota-0.3.3/Esp32WebFlasher.js"></script>
-    <link rel="stylesheet" href="web-flasher/ble-ota-0.3.3/connection.css">
-    <script type="module" src="web-flasher/ble-ota-0.3.3/connection.js"></script>
-    <script src="web-flasher/ble-ota-0.3.3/LinkIntersector.js"></script>
+    <script src="web-flasher/ota-online-20261127/Esp32WebFlasher.js"></script>
+    <link rel="stylesheet" href="web-flasher/ota-online-20261127/connection.css">
+    <script type="module" src="web-flasher/ota-online-20261127/connection.js"></script>
+    <script src="web-flasher/ota-online-20261127/LinkIntersector.js"></script>
 </head>
 
 <body>
@@ -104,7 +104,7 @@
             <p><a href="/about-tubitblock.html">閱讀兔比積木 TU:bitBlock 平台說明</a></p>
         </main>
     </noscript>
-    <script src="renderer.js"></script>
+    <script src="renderer.ota-compile-2.js"></script>
     <script>
         // 初始化 serialManager 供攔截器使用
         window.serialManager = new SerialManager((msg) => console.log('[SerialManager]', msg));
