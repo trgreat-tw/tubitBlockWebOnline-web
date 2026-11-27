@@ -1,0 +1,21 @@
+services:
+  compiler:
+    image: tubitblock-compiler:ota-wifi-cache-20261127
+    container_name: tubitblock-compiler
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TUBITBLOCK_EXTENSIONS_ROOT: /opt/tubitblock/extensions
+      TUBITBLOCK_USER_LIBRARIES: /opt/tubitblock/user-libraries
+    volumes:
+      - type: bind
+        source: /volume1/web/external-resources/extensions
+        target: /opt/tubitblock/extensions
+        read_only: true
+      - type: bind
+        source: /volume1/docker/tubitblock/compiler-server/user_libraries
+        target: /opt/tubitblock/user-libraries
+        read_only: true

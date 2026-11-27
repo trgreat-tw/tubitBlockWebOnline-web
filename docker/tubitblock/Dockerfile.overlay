@@ -1,0 +1,3 @@
+FROM tubitblock-compiler:user-libs-project-files-20261018
+WORKDIR /app
+COPY compiler-server/server.js compiler-server/ota-compile-cache.js compiler-server/ota-warmup.json ./
