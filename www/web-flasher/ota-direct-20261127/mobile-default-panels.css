@@ -1,0 +1,11 @@
+html[data-tubit-mobile][data-tubit-panels-folded] #app [class*="hardware_hardware-wrapper_"] {
+  display: none !important;
+}
+
+html[data-tubit-mobile][data-tubit-panels-folded] #app [class*="hardware-header_stage-size-toggle-group_"] [role="button"] {
+  filter: saturate(0);
+}
+
+html[data-tubit-mobile][data-tubit-panels-folded] #app [class*="hardware-header_stage-hide-group_"] [role="button"] {
+  filter: none;
+}

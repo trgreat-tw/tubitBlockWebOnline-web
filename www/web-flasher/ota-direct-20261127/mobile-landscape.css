@@ -1,0 +1,141 @@
+@media (orientation: landscape) {
+  html[data-tubit-mobile],
+  html[data-tubit-mobile] body,
+  html[data-tubit-mobile] #app {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  html[data-tubit-mobile] #app {
+    box-sizing: border-box;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    overflow-x: clip;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_page-wrapper_"] {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_menu-bar-position_"] {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 2.625rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: start;
+    padding-inline: .25rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_menu-bar-position_"] :is(
+    [class*="menu-bar_main-menu_"],
+    [class*="menu-bar_file-menu_"],
+    [class*="menu-bar_tail-menu_"]
+  ) { display: contents; }
+
+  html[data-tubit-mobile] #app [class*="gui_menu-bar-position_"] [class*="menu-bar_menu-bar-item_"] {
+    flex: 0 0 auto;
+    height: 2.625rem;
+    padding-inline: .4rem;
+    white-space: nowrap;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_menu-bar-position_"] :is(
+    [class*="menu-bar_growable_"],
+    [class*="menu-bar_divider_"]
+  ) { display: none; }
+
+  html[data-tubit-mobile] #app [class*="menu-bar_main-menu_"] > [class*="menu-bar_menu-bar-item_"]:first-child img {
+    width: clamp(5.5rem, 15vw, 10rem);
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_body-wrapper_"] {
+    flex: 1 1 0;
+    display: flex;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_flex-wrapper_"] {
+    flex: 1 1 0;
+    flex-direction: row;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  html[data-tubit-mobile] #app [class*="gui_editor-wrapper_"] {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware_hardware-wrapper_"] {
+    flex: 0 1 clamp(15rem, 42vw, 32rem);
+    width: auto;
+    max-width: 48%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware_code-editor-wrapper_"] {
+    flex: 1 1 0;
+    width: 100% !important;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware_hardware-console-wrapper_"] {
+    flex: 0 1 clamp(4.75rem, 26vh, 16rem);
+    flex-basis: clamp(4.75rem, 26dvh, 16rem);
+    width: 100% !important;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware-header_hardware-header-wrapper_"] {
+    width: max-content !important;
+    max-width: calc(100% - 5.5rem);
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: .3rem;
+    padding-block: 0;
+    white-space: nowrap;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware-header_hardware-header-wrapper_"] > * {
+    flex: 0 0 auto;
+    margin-inline: 0;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware-header_upload-group_"] > * {
+    flex-shrink: 0;
+    min-inline-size: max-content;
+    min-height: 2.25rem;
+    white-space: nowrap;
+  }
+
+  html[data-tubit-mobile] #app [class*="hardware-header_upload-icon_"] { flex-shrink: 0; }
+
+  html[data-tubit-mobile] #app [class*="hardware-header_hardware-header-wrapper_"]
+  :is([class*="hardware-header_stage-size-toggle-group_"], [class*="hardware-header_stage-hide-group_"]) > * {
+    flex-shrink: 0;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+}

@@ -82,21 +82,30 @@
     </style>
     <!-- Electron shim: provides browser-compatible stubs for ipcRenderer, fs, path, etc. -->
     <script src="electron-shim.js?v=20261017-default-project-name-1"></script>
-    <script src="code-editor-clipboard.js?v=20261031-code-editor-select-all-1"></script>
+    <script src="code-editor-clipboard.20261127-copy-all.js"></script>
     <!-- Web Serial Flasher 模組 -->
     <script src="web-flasher/SerialManager.js?v=20260930-stk500-sync-1"></script>
     <script src="web-flasher/Stk500WebFlasher.js?v=20260930-stk500-sync-1"></script>
     <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
-    <script src="web-flasher/ota-online-20261127/Esp32WebFlasher.js"></script>
-    <link rel="stylesheet" href="web-flasher/ota-online-20261127/connection.css">
-    <script type="module" src="web-flasher/ota-online-20261127/connection.js"></script>
-    <script src="web-flasher/ota-online-20261127/LinkIntersector.js"></script>
+    <script src="web-flasher/ota-direct-20261127/Esp32WebFlasher.js"></script>
+    <link rel="stylesheet" href="web-flasher/ota-direct-20261127/connection.css">
+    <link rel="stylesheet" href="web-flasher/ota-direct-20261127/mobile-orientation.css">
+    <link rel="stylesheet" href="web-flasher/ota-direct-20261127/mobile-landscape.css">
+    <link rel="stylesheet" href="web-flasher/ota-direct-20261127/mobile-default-panels.css">
+    <script type="module" src="web-flasher/ota-direct-20261127/connection.20261127-mode-pin.js"></script>
+    <script src="web-flasher/ota-direct-20261127/LinkIntersector.20261127.js"></script>
 </head>
 
 <body>
     <div id="app">
         <p class="splash">兔比積木 TU:bitBlock 線上程式設計平台載入中...</p>
     </div>
+    <aside id="tubit-orientation-gate" role="status" aria-labelledby="tubit-orientation-title" hidden>
+        <h1 id="tubit-orientation-title">請將裝置轉為橫向</h1>
+        <p>手機和平板需以橫向操作 TUbitBlock。若畫面未旋轉，請先解除裝置的旋轉鎖定。</p>
+    </aside>
+    <script src="web-flasher/ota-direct-20261127/mobile-orientation.js"></script>
+    <script src="web-flasher/ota-direct-20261127/mobile-default-panels.js"></script>
     <noscript>
         <main>
             <h1>兔比積木 TU:bitBlock 線上積木程式設計平台</h1>
@@ -104,7 +113,7 @@
             <p><a href="/about-tubitblock.html">閱讀兔比積木 TU:bitBlock 平台說明</a></p>
         </main>
     </noscript>
-    <script src="renderer.ota-compile-2.js"></script>
+    <script src="renderer.ota-compile-2-copy-all.js"></script>
     <script>
         // 初始化 serialManager 供攔截器使用
         window.serialManager = new SerialManager((msg) => console.log('[SerialManager]', msg));

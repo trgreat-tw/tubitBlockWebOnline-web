@@ -1,0 +1,37 @@
+#tubit-orientation-gate[hidden] {
+  display: none;
+}
+
+#tubit-orientation-gate {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  padding: 2rem;
+  background: #eff6ff;
+  color: #203453;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+#tubit-orientation-gate h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 5.5vw, 2rem);
+}
+
+#tubit-orientation-gate p {
+  max-width: 23rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html[data-tubit-landscape-required] #app,
+html[data-tubit-landscape-required] .ReactModalPortal {
+  visibility: hidden;
+  pointer-events: none;
+}

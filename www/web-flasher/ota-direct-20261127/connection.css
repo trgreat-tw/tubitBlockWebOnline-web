@@ -1,0 +1,294 @@
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "help title close" "actions actions actions";
+  align-items: center;
+  height: auto;
+  row-gap: .35rem;
+  padding-block: .3rem .6rem;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) > [class*="modal_header-item_"] {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: .25rem .65rem;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) > [class*="modal_header-item-title_"] {
+  grid-area: title;
+  justify-content: center;
+  padding-inline: .2rem;
+  white-space: nowrap;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) > [class*="modal_header-item-help_"] {
+  grid-area: help;
+  justify-self: start;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) > [class*="modal_header-item-close_"] {
+  grid-area: close;
+  justify-self: end;
+}
+[class*="connection-modal_header_"]:has(.tubit-ota-modes) [class*="modal_header-image_"] {
+  width: 2.5rem;
+  height: auto;
+  margin-inline-end: .5rem;
+}
+
+.tubit-ota-modes {
+  display: inline-flex;
+  align-items: center;
+  border-radius: .45rem;
+  border: 1px solid rgba(255,255,255,.73);
+  overflow: hidden;
+}
+.tubit-ota-mode {
+  border: 0;
+  border-radius: 0;
+  min-height: 2.25rem;
+  padding: .43rem .7rem;
+  background: #118f74;
+  color: white;
+  font: 650 .77rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tubit-ota-mode + .tubit-ota-mode { border-left: 1px solid rgba(255,255,255,.52); }
+.tubit-ota-mode[aria-pressed="true"] { background: #075348; }
+.tubit-ota-mode:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.tubit-ota-mode:disabled { cursor: default; }
+.tubit-wifi-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  padding: .75rem .9rem .6rem;
+  background: #f0faf7;
+  color: #16483e;
+  font: .83rem/1.4 system-ui, sans-serif;
+}
+.tubit-wifi-options[hidden] { display: none; }
+.tubit-wifi-options label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.tubit-wifi-options .tubit-wifi-method { grid-column: 1 / -1; }
+.tubit-wifi-options input,
+.tubit-wifi-options select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.25rem;
+  width: 100%;
+  padding: .38rem .5rem;
+  border: 1px solid #9bbfb4;
+  border-radius: .35rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.tubit-ota-header-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-inline: .5rem;
+}
+.tubit-ota-install {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: .4rem;
+  min-height: 2.375rem;
+  padding: .42rem .55rem;
+  background: #fff;
+  color: #075a4e;
+  font: 600 .76rem / 1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tubit-ota-install::after {
+  content: "";
+  width: .32rem;
+  height: .32rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-.08rem) rotate(45deg);
+}
+.tubit-ota-install[aria-expanded="true"]::after {
+  transform: translateY(.08rem) rotate(225deg);
+}
+.tubit-ota-install-panel {
+  padding: .65rem .8rem;
+  background: #f0faf7;
+  color: #16483e;
+  font: .8rem / 1.5 system-ui, sans-serif;
+}
+.tubit-ota-install-panel p {
+  margin: 0 0 .5rem;
+}
+.tubit-ota-install-panel .tubit-ota-install-status {
+  margin: .35rem 0 0;
+}
+.tubit-ota-install-panel progress {
+  width: 100%;
+  accent-color: #087561;
+  margin-top: .5rem;
+}
+.tubit-ota-install-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.tubit-ota-install-controls select,
+.tubit-ota-install-controls button {
+  border: 1px solid #9bbfb4;
+  border-radius: .35rem;
+  padding: .4rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.tubit-ota-install-controls button {
+  background: #075a4e;
+  color: #fff;
+  cursor: pointer;
+}
+.tubit-ota-install-controls button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+.tubit-ota-install:focus-visible,
+.tubit-ota-install-panel :focus-visible {
+  outline: 2px solid #134d92;
+  outline-offset: 2px;
+}
+.tubit-ota-install-error {
+  color: #86291e;
+}
+.tubit-ota-install[hidden],
+.tubit-ota-install-panel[hidden],
+.tubit-ota-install-panel [hidden] {
+  display: none;
+}
+.tubit-ble-hint {
+  margin: 0;
+  padding: .5rem .8rem;
+  font: .8rem/1.5 system-ui, sans-serif;
+  color: #16483e;
+  background: #e7f7f1;
+}
+.tubit-ble-hint-error {
+  background: #fff0df;
+  color: #783815;
+}
+@media (max-width: 520px) {
+  [class*="connection-modal_header_"]:has(.tubit-ota-modes) > [class*="modal_header-item_"] {
+    padding-inline: .4rem;
+  }
+  .tubit-wifi-options input,
+  .tubit-wifi-options select { font-size: 1rem; }
+}
+
+@media (max-width: 1023px) {
+  html, body { min-width: 0 !important; width: 100%; }
+  #app { min-width: 0; width: 100%; overflow-x: clip; }
+
+  #app [class*="gui_page-wrapper_"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    height: auto;
+  }
+
+  #app [class*="gui_menu-bar-position_"] {
+    flex-wrap: wrap;
+    height: auto;
+    align-items: center;
+  }
+
+  #app [class*="menu-bar_main-menu_"],
+  #app [class*="menu-bar_file-menu_"],
+  #app [class*="menu-bar_tail-menu_"] { display: contents; }
+
+  #app [class*="gui_menu-bar-position_"] [class*="menu-bar_menu-bar-item_"] {
+    flex: 0 0 auto;
+    height: 2.625rem;
+    padding-inline: .45rem;
+    white-space: nowrap;
+  }
+
+  #app [class*="menu-bar_main-menu_"] > [class*="menu-bar_menu-bar-item_"]:first-child img {
+    width: clamp(5.5rem, 18vw, 10rem);
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  #app [class*="gui_menu-bar-position_"] [class*="menu-bar_growable_"],
+  #app [class*="gui_menu-bar-position_"] [class*="menu-bar_divider_"] { display: none; }
+
+  #app [class*="gui_body-wrapper_"] {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    height: auto;
+  }
+
+  #app [class*="gui_flex-wrapper_"] { flex: 1; min-width: 0; }
+  #app [class*="gui_editor-wrapper_"] { flex: 1 1 0; min-width: 0; }
+  #app [class*="gui_blocks-wrapper_"] { min-width: 0; }
+
+  #app [class*="hardware_hardware-wrapper_"],
+  #app [class*="gui_stage-and-target-wrapper_"]:not([class*="gui_hide-stage_"]) {
+    flex: 0 1 42vw;
+    min-width: 0;
+    max-width: 42vw;
+  }
+
+  #app [class*="hardware_code-editor-wrapper_"] { min-height: 18rem; }
+}
+
+@media (min-width: 621px) and (max-width: 1023px) {
+  #app [class*="gui_page-wrapper_"] { height: 100dvh; }
+  #app [class*="gui_body-wrapper_"], #app [class*="gui_flex-wrapper_"] { min-height: 0; }
+}
+
+@media (max-width: 620px) {
+  #app [class*="gui_flex-wrapper_"] { flex-direction: column; overflow: visible; }
+
+  #app [class*="gui_editor-wrapper_"] {
+    flex: 0 0 auto;
+    height: clamp(24rem, 65dvh, 40rem);
+    width: 100%;
+  }
+
+  #app [class*="hardware_hardware-wrapper_"],
+  #app [class*="gui_stage-and-target-wrapper_"]:not([class*="gui_hide-stage_"]) {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #app [class*="hardware_hardware-wrapper_"] { height: auto; min-height: clamp(28rem, 65dvh, 40rem); }
+  #app [class*="hardware_code-editor-wrapper_"] { flex: 0 0 auto; height: clamp(18rem, 46dvh, 28rem); }
+  #app [class*="gui_stage-and-target-wrapper_"]:not([class*="gui_hide-stage_"]) canvas { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .tubit-wifi-options { grid-template-columns: 1fr; }
+  [class*="connection-modal_header_"]:has(.tubit-ota-modes) [class*="modal_header-item-help_"] [class*="button_content_"] {
+    display: none;
+  }
+}
+.ReactModal__Content[class*="connection-modal_modal-content_"] {
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: min(3vh, 2rem) auto .5rem !important;
+  overflow-y: auto !important;
+}
+
