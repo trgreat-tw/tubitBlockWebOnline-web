@@ -1,10 +1,10 @@
 services:
   compiler:
     image: tubitblock-compiler:cli160-production-20261128
-    container_name: tubitblock-compiler
+    container_name: tubitblock-compiler-ota-warmup-20261128
     restart: unless-stopped
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3000"
     environment:
       NODE_ENV: production
       PORT: "3000"
@@ -18,4 +18,8 @@ services:
       - type: bind
         source: /volume1/docker/tubitblock/compiler-server/user_libraries
         target: /opt/tubitblock/user-libraries
+        read_only: true
+      - type: bind
+        source: /volume1/docker/tubitblock/ota-warmup-production-20261128.json
+        target: /app/ota-warmup.json
         read_only: true
