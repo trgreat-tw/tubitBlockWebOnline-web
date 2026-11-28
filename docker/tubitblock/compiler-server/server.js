@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { promisify } = require('node:util');
+const {compileProject} = require('./cli160-compile');
 const { OtaCompileCache, sourceProfile } = require('./ota-compile-cache');
 
 const SKETCH_FILE_EXT_RE = /\.(ino|cpp|c|h|hpp|cc|cxx|S)$/i;
@@ -290,10 +291,8 @@ const otaCache = new OtaCompileCache(path.join(os.tmpdir(),
     'tubitblock-ota-compile-' + (process.env.PORT || '3000').replace(/[^0-9]/g, '')));
 
 function buildCliArgs(board, dirs, buildDir, sketchDir) {
-    const cacheDir = fs.existsSync('/arduino-cache') ? '/arduino-cache'
-        : path.join(os.tmpdir(), 'arduino-build-cache');
     return ['compile', '--fqbn', board, ...buildLibraryArgs(dirs),
-        '--build-cache-path', cacheDir, '--build-path', buildDir, sketchDir];
+        ...(buildDir ? ['--build-path', buildDir] : []), sketchDir];
 }
 
 async function warmOtaProfiles() {
@@ -322,19 +321,6 @@ async function warmOtaProfiles() {
     }
 }
 
-// --- BLE Seed Build (暖機) 設定 ---
-// Docker image build 時會預先編譯一次完整的 BLE sketch，把 build 產物保存在 /arduino-ble-seed。
-// 如果該目錄存在，每次編譯前先 cp 到本次的 buildDir，arduino-cli 就只需重新編譯 sketch.ino，
-// 其餘大型 library 的 .o 直接重用，速度從 ~90s 降到 ~15s。
-const BLE_SEED_DIR = '/arduino-ble-seed';
-let bleSeedAvailable = fs.existsSync(BLE_SEED_DIR) &&
-    fs.readdirSync(BLE_SEED_DIR).length > 0;
-if (bleSeedAvailable) {
-    console.log(`[Boot] ✅ BLE seed build 已偵測到: ${BLE_SEED_DIR}`);
-} else {
-    console.log(`[Boot] ⚠️ BLE seed build 不存在 (${BLE_SEED_DIR})，首次 BLE 編譯將較慢`);
-}
-
 // --- 並發控制 Semaphore ---
 // 60GB RAM，BLE 編譯峰值約 1.5GB，留 8GB 給 OS → 上限 28 個同時編譯
 const MAX_CONCURRENT_COMPILES = 28;
@@ -360,131 +346,9 @@ function releaseCompileSlot() {
     }
 }
 
-// --- 靜態產物快取 ---
-// bootloader、partitions、boot_app0.bin 在 FQBN 不變的情況下每次都一樣，
-// 不需要每次編譯後重新收集。在首次成功編譯後快取起來。
-const staticArtifactCaches = new Map(); // base FQBN -> { artifacts, flashAddresses }
-
-/**
- * 從 seed build 或首次成功 build 中提取不會變的靜態產物（bootloader, partitions, boot_app0）。
- * @param {string} buildDir 編譯輸出目錄
- * @returns {{artifacts: Object, flashAddresses: Object} | null}
- */
 function getEsp32BootloaderAddress(boardFqbn) {
     const base = getBaseFqbn(boardFqbn);
     return (base === 'esp32:esp32:esp32c3' || base === 'esp32:esp32:esp32s3') ? 0x0 : 0x1000;
-}
-
-function extractStaticArtifacts(buildDir, boardFqbn = 'esp32:esp32:esp32') {
-    const staticFiles = {};
-    const staticAddresses = {};
-    const bootloaderAddress = getEsp32BootloaderAddress(boardFqbn);
-
-    if (!fs.existsSync(buildDir)) return null;
-
-    // 遞迴搜尋 buildDir 中的靜態檔案
-    function scan(dir, prefix) {
-        if (!fs.existsSync(dir)) return;
-        for (const entry of fs.readdirSync(dir)) {
-            const full = path.join(dir, entry);
-            const stat = fs.statSync(full);
-            if (stat.isDirectory()) {
-                scan(full, prefix ? `${prefix}/${entry}` : entry);
-            } else if (entry.endsWith('.bin')) {
-                const key = prefix ? `${prefix}/${entry}` : entry;
-                if (entry.includes('bootloader')) {
-                    staticFiles[key] = fs.readFileSync(full).toString('base64');
-                    staticAddresses[key] = bootloaderAddress;
-                    console.log(`[Cache] 快取靜態產物: ${key} (${stat.size} bytes) → 0x${bootloaderAddress.toString(16)}`);
-                } else if (entry.includes('partitions')) {
-                    staticFiles[key] = fs.readFileSync(full).toString('base64');
-                    staticAddresses[key] = 0x8000;
-                    console.log(`[Cache] 快取靜態產物: ${key} (${stat.size} bytes) → 0x8000`);
-                }
-            }
-        }
-    }
-    scan(buildDir, '');
-
-    // boot_app0.bin（不在 build 目錄中，從 ESP32 core 讀取）
-    const bootApp0Path = findBootApp0();
-    if (bootApp0Path) {
-        staticFiles['boot_app0.bin'] = fs.readFileSync(bootApp0Path).toString('base64');
-        staticAddresses['boot_app0.bin'] = 0xe000;
-        console.log(`[Cache] 快取靜態產物: boot_app0.bin (${fs.statSync(bootApp0Path).size} bytes) → 0xe000`);
-    }
-
-    if (Object.keys(staticFiles).length > 0) {
-        return { artifacts: staticFiles, flashAddresses: staticAddresses };
-    }
-    return null;
-}
-
-// 嘗試從 seed build 中預先提取靜態產物
-if (bleSeedAvailable) {
-    const seedCache = extractStaticArtifacts(BLE_SEED_DIR, 'esp32:esp32:esp32');
-    if (seedCache) {
-        staticArtifactCaches.set('esp32:esp32:esp32', seedCache);
-        console.log(`[Boot] ✅ 已從 seed build 預先快取 ${Object.keys(seedCache.artifacts).length} 個靜態產物`);
-    }
-}
-
-/**
- * 將 seed build 目錄複製到目標 buildDir，實現增量編譯。
- * 使用系統 cp 指令以獲得最佳效能（避免 Node.js 逐檔複製的開銷）。
- * @param {string} targetBuildDir 目標 build 目錄
- * @returns {boolean} 是否成功複製
- */
-async function copySeedBuild(targetBuildDir, sketchDir) {
-    if (!bleSeedAvailable) return false;
-    const execAsync = (cmd) => new Promise((resolve, reject) => {
-        exec(cmd, { stdio: 'ignore' }, (err) => err ? reject(err) : resolve());
-    });
-    try {
-        const start = Date.now();
-        if (process.platform === 'win32') {
-            await execAsync(`xcopy /E /I /Q /Y "${BLE_SEED_DIR}" "${targetBuildDir}"`);
-        } else {
-            // cp -a 保留 timestamp（讓 arduino-cli 的增量編譯判斷生效）
-            await execAsync(`cp -a "${BLE_SEED_DIR}/." "${targetBuildDir}/"`);
-        }
-        const elapsed = Date.now() - start;
-
-        // 修補 build.options.json：把 sketchLocation 換成本次的 sketch 路徑。
-        // 重要：只修改 sketchLocation，其他欄位（如 otherLibrariesFolders）
-        // 必須與 student compile 完全一致，否則 arduino-cli 會認為設定已變更而重編所有 .o。
-        // 這也是為何 Dockerfile 暖機指令不能加 --libraries 旗標：
-        // 加了之後 build.options.json 會多一個 libraries 欄位，與 student compile 不符。
-        const buildOptionsPath = path.join(targetBuildDir, 'build.options.json');
-        if (fs.existsSync(buildOptionsPath) && sketchDir) {
-            try {
-                const opts = JSON.parse(fs.readFileSync(buildOptionsPath, 'utf8'));
-                opts.sketchLocation = sketchDir;
-                fs.writeFileSync(buildOptionsPath, JSON.stringify(opts, null, '  '), 'utf8');
-                console.log(`[Compile] ✅ build.options.json sketchLocation 已修補`);
-            } catch (patchErr) {
-                console.warn(`[Compile] ⚠️ 無法更新 build.options.json: ${patchErr.message}`);
-            }
-        }
-
-        // 修補所有 .d 依賴檔案：把 seed 的舊路徑換成新的 buildDir 路徑。
-        // .d 檔案格式：第一行是 "<target-path>/<file>.o: ..."
-        // arduino-cli 用 target-path 來驗證 .o 是否屬於當前 build，
-        // 若路徑不符就判定快取無效並強制全部重編。
-        try {
-            await execAsync(
-                `find "${targetBuildDir}" -name "*.d" | xargs sed -i "s|${BLE_SEED_DIR}/|${targetBuildDir}/|g"`
-            );
-        } catch (sedErr) {
-            console.warn(`[Compile] ⚠️ 修補 .d 檔案失敗（不影響功能，但增量編譯可能失效）: ${sedErr.message}`);
-        }
-
-        console.log(`[Compile] ✅ Seed build 已複製並修補 .d 路徑 (${elapsed}ms)`);
-        return true;
-    } catch (e) {
-        console.warn(`[Compile] ⚠️ 複製 seed build 失敗: ${e.message}`);
-        return false;
-    }
 }
 
 // --- Middleware ---
@@ -616,22 +480,14 @@ app.post('/compile', async (req, res) => {
     console.log(`[Compile] Code preview: ${sourceCode.slice(0, 300).replace(/\n/g, '\\n')}`);
 
     let successfulBuild = false;
+    let cachedProjectDir;
     try {
         fs.mkdirSync(sketchDir, { recursive: true });
-        fs.mkdirSync(buildDir, { recursive: true });
+        if (otaLease) fs.mkdirSync(buildDir, { recursive: true });
 
-        // === 暖機加速：複製 seed build 到本次的 buildDir ===
-        // 如果有 BLE seed build，先將預編譯好的 .o 檔案複製過來，
-        // 讓 arduino-cli 進行增量編譯（只重編 sketch.ino，跳過已編譯的 library）
         const baseFqbn = getBaseFqbn(boardFqbn);
-        const isEsp32 = baseFqbn.startsWith('esp32:');
-        let seedUsed = false;
         let otaCacheMode = otaLease?.ready ? 'project' : 'cold';
-        if (otaLease) {
-            if (!otaLease.ready && await otaCache.copySeed(otaLease)) otaCacheMode = 'board';
-        } else if (baseFqbn === 'esp32:esp32:esp32') {
-            seedUsed = await copySeedBuild(buildDir, sketchDir);
-        }
+        if (otaLease && !otaLease.ready && await otaCache.copySeed(otaLease)) otaCacheMode = 'board';
 
         let projectLayout = null;
         if (sourceFiles.length) {
@@ -676,32 +532,22 @@ app.post('/compile', async (req, res) => {
         // 僅載入伺服器管理的函式庫路徑，並以 execFile 避免公開參數進入 shell。
         libraryDirs ??= getLibraryDirectories(req.body, sourceCode);
         if (libraryDirs.length) console.log(`[Compile] 自動載入函式庫路徑: ${libraryDirs.join(', ')}`);
-        const compileArgs = buildCliArgs(boardFqbn, libraryDirs, buildDir, sketchDir);
+        const explicitBuild = otaLease ? buildDir : null;
+        const compileArgs = buildCliArgs(boardFqbn, libraryDirs, explicitBuild, sketchDir);
 
         console.log(`[Compile] Running: ${ARDUINO_CLI} ${compileArgs.map(arg => JSON.stringify(arg)).join(' ')}`);
         const compileStart = Date.now();
 
-        const result = await new Promise((resolve, reject) => {
-            execFile(ARDUINO_CLI, compileArgs, {
-                timeout: 300000,  // BLE 首次編譯約需 2 分鐘，設 5 分鐘留足餘量
-                maxBuffer: 10 * 1024 * 1024
-            }, (error, stdout, stderr) => {
-                const output = [stdout, stderr].filter(Boolean).join('\n');
-                if (error) {
-                    reject({ exitCode: error.code, output, message: error.message });
-                } else {
-                    resolve({ output });
-                }
-            });
-        });
+        const result = await compileProject(ARDUINO_CLI, compileArgs, explicitBuild);
+        cachedProjectDir = result.cachedProjectDir;
 
         const compileElapsed = Date.now() - compileStart;
-        console.log(`[Compile] Build ${buildId} succeeded in ${compileElapsed}ms${seedUsed ? ' (seed-accelerated)' : ''}`);
+        console.log(`[Compile] Build ${buildId} succeeded in ${compileElapsed}ms`);
         console.log('[Compile] output:', result.output.slice(0, 500));
 
         // 遞迴收集編譯產物 (.bin, .hex, .elf)
         const artifacts = {};
-        collectArtifactsRecursive(buildDir, artifacts);
+        collectArtifactsRecursive(result.buildDir, artifacts);
 
         if (Object.keys(artifacts).length === 0) {
             throw {
@@ -714,30 +560,6 @@ app.post('/compile', async (req, res) => {
         const isEsp32Board = baseFqbn.startsWith('esp32:');
 
         if (isEsp32Board) {
-            // === 靜態產物快取策略 ===
-            // bootloader、partitions、boot_app0.bin 在 FQBN 不變時內容完全一樣。
-            // 如果已有快取，直接合併進去，不需要從 buildDir 重新讀取。
-            // 如果沒有快取，先從這次的 buildDir 提取並建立快取。
-            let staticArtifactCache = staticArtifactCaches.get(baseFqbn);
-            if (!staticArtifactCache) {
-                staticArtifactCache = extractStaticArtifacts(buildDir, boardFqbn);
-                if (staticArtifactCache) {
-                    staticArtifactCaches.set(baseFqbn, staticArtifactCache);
-                    console.log(`[Cache] ✅ ${baseFqbn} 首次編譯完成，已快取 ${Object.keys(staticArtifactCache.artifacts).length} 個靜態產物`);
-                }
-            }
-
-            // 合併靜態快取到本次 artifacts
-            if (staticArtifactCache) {
-                for (const [name, data] of Object.entries(staticArtifactCache.artifacts)) {
-                    if (!artifacts[name]) {
-                        artifacts[name] = data;
-                        console.log(`[Compile]   injected cached: ${name} → 0x${staticArtifactCache.flashAddresses[name].toString(16)}`);
-                    }
-                }
-                Object.assign(flashAddresses, staticArtifactCache.flashAddresses);
-            }
-
             // 為非靜態產物（sketch.ino.bin 等）設定 flash 地址
             for (const name of Object.keys(artifacts)) {
                 if (flashAddresses[name] !== undefined) continue; // 已在靜態快取中
@@ -775,6 +597,8 @@ app.post('/compile', async (req, res) => {
             artifacts,
             flashAddresses,
             stdout: result.output || '',
+            libraries: result.libraries,
+            platforms: result.platforms,
             artifactCount: Object.keys(artifacts).length,
             ...(otaLease ? {timing:{compileMs:compileElapsed,queueMs:waitMs,cache:otaCacheMode}} : {}),
             ...(projectLayout || {})
@@ -782,6 +606,7 @@ app.post('/compile', async (req, res) => {
         successfulBuild = true;
 
     } catch (err) {
+        cachedProjectDir ??= err.cachedProjectDir;
         const errOutput = err.output || err.message || '未知編譯錯誤';
         console.error(`[Compile] Build ${buildId} FAILED`);
         console.error(`[Compile] Full error output:\n${errOutput.slice(0, 2000)}`);
@@ -794,6 +619,10 @@ app.post('/compile', async (req, res) => {
 
     } finally {
         releaseCompileSlot();
+        if (cachedProjectDir) {
+            try { fs.rmSync(cachedProjectDir, {recursive: true, force: true}); }
+            catch (error) { console.warn('[Compile] Cache cleanup:', error.message); }
+        }
         if (otaLease) otaLease.finish(successfulBuild);
         else try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (e) { /* ignore */ }
     }
@@ -801,11 +630,12 @@ app.post('/compile', async (req, res) => {
 
 // --- 列出已安裝的 Board ---
 app.get('/boards', async (req, res) => {
-    exec(`${ARDUINO_CLI} board listall --format json 2>&1`, { timeout: 30000 }, (err, stdout) => {
-        if (err) return res.status(500).json({ success: false, error: stdout });
-        try { res.json({ success: true, boards: JSON.parse(stdout) }); }
-        catch (e) { res.status(500).json({ success: false, error: stdout }); }
-    });
+    try {
+        const boards = await require('./cli160-boards').readBoards(ARDUINO_CLI);
+        res.json({success:true, boards});
+    } catch (error) {
+        res.status(500).json({success:false, error:error.message});
+    }
 });
 
 // --- 啟動伺服器 ---
@@ -814,8 +644,6 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log(`\n==============================================`);
     console.log(`  TubitBlock Compiler Server v1.4.0`);
     console.log(`  Listening on http://0.0.0.0:${PORT}`);
-    console.log(`  BLE Seed: ${bleSeedAvailable ? '✅ Ready' : '⚠️ Not available'}`);
-    console.log(`  Static Cache: ${staticArtifactCaches.size ? '✅ ' + staticArtifactCaches.size + ' board(s)' : '⚠️ Pending first compile'}`);
     console.log(`==============================================\n`);
 
     // 啟動時診斷
@@ -826,57 +654,4 @@ app.listen(PORT, '0.0.0.0', () => {
         console.log('[Boot] Installed cores:\n', err ? `ERROR: ${err.message}` : stdout);
     });
 
-    // --- 非 Docker 環境：嘗試自動暖機 ---
-    // 如果沒有 seed build（本機開發環境），在伺服器啟動後背景執行一次暖機編譯。
-    // 這樣第一個學生的編譯請求就能享受到增量編譯的加速。
-    if (!bleSeedAvailable) {
-        const warmupSketch = path.join(__dirname, 'ble_warmup');
-        if (fs.existsSync(path.join(warmupSketch, 'sketch.ino'))) {
-            console.log('[Boot] 🔥 啟動背景暖機編譯（本機模式）...');
-            const localSeedDir = path.join(os.tmpdir(), 'tubitblock-ble-seed');
-            const localCacheDir = path.join(os.tmpdir(), 'arduino-build-cache');
-            fs.mkdirSync(localSeedDir, { recursive: true });
-            fs.mkdirSync(localCacheDir, { recursive: true });
-
-            const customLibDir = path.join(__dirname, 'custom_libraries');
-            const libFlag = fs.existsSync(customLibDir) ? `--libraries "${customLibDir}"` : '';
-            const defaultFqbn = 'esp32:esp32:esp32:JTAGAdapter=default,PSRAM=disabled,PartitionScheme=default,CPUFreq=240,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=460800,LoopCore=1,EventsCore=1,DebugLevel=none,EraseFlash=none,ZigbeeMode=default';
-
-            const warmCmd = `"${ARDUINO_CLI}" compile --fqbn "${defaultFqbn}" ${libFlag} --build-cache-path "${localCacheDir}" --build-path "${localSeedDir}" "${warmupSketch}" 2>&1`;
-            console.log(`[Boot] Warmup cmd: ${warmCmd.slice(0, 200)}...`);
-
-            const warmStart = Date.now();
-            exec(warmCmd, { timeout: 600000, maxBuffer: 10 * 1024 * 1024 }, (err, stdout) => {
-                const elapsed = Math.round((Date.now() - warmStart) / 1000);
-                if (err) {
-                    console.error(`[Boot] ❌ 暖機編譯失敗 (${elapsed}s): ${(stdout || err.message).slice(0, 500)}`);
-                } else {
-                    console.log(`[Boot] ✅ 暖機編譯完成 (${elapsed}s)`);
-                    // 更新全域狀態，讓後續編譯請求可以使用 seed
-                    bleSeedAvailable = true;
-                    // 將 BLE_SEED_DIR 指向本地 seed（透過修改 copySeedBuild 的來源）
-                    // 由於 BLE_SEED_DIR 是 const，改用動態檢查
-                    try {
-                        // 建立 symlink 讓 copySeedBuild 可以找到
-                        if (!fs.existsSync(BLE_SEED_DIR)) {
-                            fs.symlinkSync(localSeedDir, BLE_SEED_DIR);
-                            console.log(`[Boot] 已建立 symlink: ${BLE_SEED_DIR} → ${localSeedDir}`);
-                        }
-                    } catch (linkErr) {
-                        // symlink 失敗（可能沒權限），直接複製
-                        console.log(`[Boot] Symlink 失敗，直接使用本地 seed: ${localSeedDir}`);
-                    }
-
-                    // 提取靜態產物快取
-                    if (!staticArtifactCaches.has('esp32:esp32:esp32')) {
-                        const localSeedCache = extractStaticArtifacts(localSeedDir, 'esp32:esp32:esp32');
-                        if (localSeedCache) {
-                            staticArtifactCaches.set('esp32:esp32:esp32', localSeedCache);
-                            console.log(`[Boot] ✅ 已從暖機結果快取 ${Object.keys(localSeedCache.artifacts).length} 個靜態產物`);
-                        }
-                    }
-                }
-            });
-        }
-    }
 });

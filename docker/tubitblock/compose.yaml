@@ -1,6 +1,6 @@
 services:
   compiler:
-    image: tubitblock-compiler:ota-wifi-cache-20261127
+    image: tubitblock-compiler:cli160-production-20261128
     container_name: tubitblock-compiler
     restart: unless-stopped
     ports:

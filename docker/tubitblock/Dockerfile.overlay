@@ -1,3 +1,17 @@
-FROM tubitblock-compiler:user-libs-project-files-20261018
+FROM tubitblock-compiler:ota-wifi-cache-20261127
 WORKDIR /app
-COPY compiler-server/server.js compiler-server/ota-compile-cache.js compiler-server/ota-warmup.json ./
+
+RUN set -eu; \
+    archive=$(mktemp); \
+    curl -fsSL --retry 3 -o "$archive" https://github.com/arduino/arduino-cli/releases/download/v1.6.0/arduino-cli_1.6.0_Linux_64bit.tar.gz; \
+    echo "321ee249f44c78053234fec0f36101092bc6021bf24939e15e0cc2449c5ed250  $archive" | sha256sum -c -; \
+    tar -xzf "$archive" -C /usr/local/bin arduino-cli; \
+    rm -f "$archive"; \
+    chmod 0755 /usr/local/bin/arduino-cli; \
+    arduino-cli core list
+
+COPY compiler-server/server.js compiler-server/cli160-compile.js compiler-server/cli160-boards.js ./
+COPY compiler-server/ota-compile-cache.js compiler-server/ota-warmup.json ./
+
+ENV ARDUINO_CLI_VERSION=1.6.0
+ENV ARDUINO_BUILD_CACHE_PATH=/tmp/tubitblock-cli160-cache
