@@ -1,0 +1,536 @@
+/* Mobile workspace. Native editors remain mounted and keep their behavior. */
+@media (orientation: landscape) {
+  html[data-tubit-mobile][data-tubit-mobile-workspace] {
+    --tubit-toolbar-height: 44px;
+    --tubit-actions-height: 48px;
+    --tubit-panel-width: clamp(280px, 43vw, 440px);
+    font-size: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    max-height: 100dvh;
+    overflow: hidden;
+    /* Protect the notch-side toolbox, but let the canvas reach the right edge. */
+    padding-inline: env(safe-area-inset-left, 0px) 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_page-wrapper_"] {
+    height: 100%;
+    min-height: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_menu-bar-position_"] {
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--tubit-toolbar-height);
+    height: var(--tubit-toolbar-height);
+    min-height: var(--tubit-toolbar-height);
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    padding: 0 calc(6px + env(safe-area-inset-right, 0px)) 0 6px;
+    gap: 2px;
+    z-index: 100;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_main-menu_"] {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_menu-bar-item_"] {
+    height: var(--tubit-toolbar-height);
+    min-height: var(--tubit-toolbar-height);
+    padding-inline: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_main-menu_"] > :first-child {
+    gap: 5px;
+    padding-inline: 2px 6px;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_main-menu_"] > :first-child img {
+    width: 104px;
+    height: auto !important;
+    max-height: 30px;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_file-menu_"] {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_file-menu_"] > * { display: none; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_file-menu_"] > [class*="menu-bar_growable_"] {
+    display: flex;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_file-menu_"] input {
+    width: 100%;
+    min-width: 0;
+    max-width: 160px;
+    height: 32px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] { display: none; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-more-open] #app [class*="menu-bar_tail-menu_"] {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: calc(6px + env(safe-area-inset-right, 0px));
+    width: 225px;
+    max-height: calc(100dvh - 58px);
+    overflow: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+    border: 1px solid #b8cee6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 24px #1d35533d;
+    color: #23415f;
+    z-index: 50;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-item_"] {
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+    gap: 8px;
+    border-radius: 5px;
+    color: #23415f !important;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-item_"] > span { color: inherit; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-item_"]:hover { background: #edf5ff; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] img { filter: brightness(.55); }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-item_"]:has(img[alt="Screenshot"])::after { content: '擷取畫面'; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-item_"]:has([class*="menu-bar_setting-icon_"])::after { content: '設定'; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [data-tubit-arduino-ide-link] { color: #23415f !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-menu_"] {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+  /* Show settings inside the drawer; desktop's left-floating submenu gets clipped. */
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] > [class*="menu-bar_menu-bar-item_"]:has([class*="menu-bar_setting-icon_"]) {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-rows: 44px auto;
+    height: auto;
+    min-height: 44px;
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 0 8px;
+    white-space: normal;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] > [class*="menu-bar_menu-bar-item_"]:has([class*="menu-bar_setting-icon_"]) > img {
+    grid-column: 1;
+    grid-row: 1;
+    width: 24px;
+    height: 24px;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] > [class*="menu-bar_menu-bar-item_"]:has([class*="menu-bar_setting-icon_"])::after {
+    display: none;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .tubit-mobile-settings-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #23415f;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .tubit-mobile-settings-toggle:focus-visible { outline: 2px solid #4389e2; outline-offset: -2px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"]:has(> [class*="menu-bar_active_"] [class*="menu-bar_setting-icon_"]) > :not(:has([class*="menu-bar_setting-icon_"])) { display: none !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] > [class*="menu-bar_active_"]:has([class*="menu-bar_setting-icon_"])::after { content: '設定（點此返回）'; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu-bar_menu-bar-menu_"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu_menu_"] {
+    position: static;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 0 6px;
+    padding: 0;
+    border: 1px solid #d6e3f2;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #f4f8fe;
+    color: #23415f;
+    box-shadow: none;
+    white-space: normal;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu_menu-item_"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #23415f;
+    background: transparent;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu_menu-item_"] span { color: inherit; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_tail-menu_"] [class*="menu_menu-item_"]:hover { background: #deecfc; }
+  .tubit-mobile-more {
+    flex: 0 0 auto;
+    min-width: 54px;
+    min-height: 38px;
+    margin-left: auto;
+    padding: 0 10px;
+    border: 1px solid #ffffff70;
+    border-radius: 6px;
+    background: #ffffff18;
+    color: white;
+    font: 600 14px/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_body-wrapper_"] {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_flex-wrapper_"] {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_editor-wrapper_"] { min-width: 0; min-height: 0; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app :is([class*="gui_tabs_"], [class*="gui_tab-panel_"], [class*="gui_blocks-wrapper_"]) { min-height: 0; min-width: 0; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_tab-list_"] {
+    height: var(--tubit-actions-height);
+    min-height: var(--tubit-actions-height);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    padding-right: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="gui_tab_"] {
+    min-height: var(--tubit-actions-height);
+    height: var(--tubit-actions-height);
+    padding-inline: 14px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-header_hardware-header-wrapper_"] {
+    position: absolute;
+    top: 0;
+    right: env(safe-area-inset-right, 0px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto !important;
+    max-width: calc(100% - 88px);
+    height: var(--tubit-actions-height);
+    min-height: var(--tubit-actions-height);
+    padding: 4px 8px;
+    gap: 12px;
+    box-sizing: border-box;
+    z-index: 10;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-header_upload-group_"] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app #web-flasher-mode-toggle { display: none !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-header_upload-group_"] > :is([class*="hardware-header_upload-button_"], #web-flasher-compile-btn) {
+    min-height: 40px;
+    height: 40px;
+    min-width: 68px;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app :is([class*="hardware-header_stage-size-toggle-group_"], [class*="hardware-header_stage-hide-group_"]) {
+    display: none !important;
+  }
+  .tubit-mobile-panel-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 1px solid #c9d7e7;
+  }
+  .tubit-mobile-panel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 68px;
+    flex: 0 0 84px;
+    width: 84px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid #b8cee6;
+    border-radius: 6px;
+    background: #fff;
+    color: #355373;
+    font: 600 14px/1 system-ui, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .tubit-mobile-panel-button::before { content: '+'; font-size: 18px; font-weight: 400; }
+  .tubit-mobile-panel-button[data-panel="console"] { flex-basis: 70px; width: 70px; }
+  .tubit-mobile-panel-button[aria-pressed="true"] { background: #e4f0ff; border-color: #4389e2; color: #1756a1; }
+  .tubit-mobile-panel-button[aria-pressed="true"]::before { content: '−'; }
+  :is(.tubit-mobile-more, .tubit-mobile-panel-button):focus-visible { outline: 3px solid #f7c848; outline-offset: -3px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware_hardware-wrapper_"] {
+    display: flex !important;
+    position: relative;
+    z-index: 1;
+    flex: 0 0 var(--tubit-panel-width);
+    flex-direction: column;
+    align-self: stretch;
+    width: var(--tubit-panel-width) !important;
+    max-width: 48%;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    margin-top: var(--tubit-actions-height);
+    padding: 0;
+    overflow: hidden;
+    border-left: 1px solid #c9d7e7;
+    background: #fff;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .blocklyZoom {
+    translate: calc(0px - env(safe-area-inset-right, 0px)) 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-panels-folded] #app [class*="hardware_hardware-wrapper_"] { display: none !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware_code-editor-wrapper_"] {
+    display: none !important;
+    flex: 1 1 0;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    padding-top: 36px;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware_code-editor-wrapper_"]::before {
+    content: '程式碼';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    background: #edf4fc;
+    color: #355373;
+    font: 600 12px/1 system-ui, sans-serif;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="code-editor_code-editor_"] {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .react-monaco-editor-container { width: 100% !important; height: 100% !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware_lock-button_"] { top: 0; width: 36px; height: 36px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .tubitblock-code-clipboard-controls { top: 0; right: 36px; height: 36px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .tubitblock-code-clipboard-button { width: 36px; height: 36px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-code-open] #app [class*="hardware_code-editor-wrapper_"] { display: flex !important; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware_hardware-console-wrapper_"] {
+    display: none !important;
+    flex: 1 1 0;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-console-open] #app [class*="hardware_hardware-console-wrapper_"] { display: flex !important; flex-direction: column; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-code-open][data-tubit-console-open] #app [class*="hardware_hardware-console-wrapper_"] { flex: 0 0 43%; border-top: 1px solid #c9d7e7; }
+  .tubit-mobile-monitor-caption {
+    flex: 0 0 36px;
+    display: flex;
+    align-items: center;
+    padding-inline: 10px;
+    padding-right: 80px;
+    background: #edf4fc;
+    color: #355373;
+    font: 600 12px/1 system-ui, sans-serif;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_hardware-console-wrapper_"] {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_console-menu-warpper_"] {
+    display: flex;
+    height: 36px;
+    min-height: 36px;
+    gap: 4px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_console-input_"] { flex: 1 1 0; min-width: 0; width: 0; font-size: 16px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_console-menu-warpper_"] button { flex: 0 0 auto; margin: 0; min-width: 32px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_console-array_"] { bottom: 36px; min-height: 0; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app :is([class*="hardware-console_pause-button_"], [class*="hardware-console_clean-button_"]) {
+    position: absolute;
+    top: -36px;
+    bottom: auto;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_pause-button_"] { right: 36px; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-console_clean-button_"] { right: 0; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .scratchCategoryMenuItem { min-height: 48px; box-sizing: border-box; }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] #app .scratchCategoryMenu { overscroll-behavior: contain; }
+  /* Scratch's stage, paint and audio tools have independent desktop minimum sizes. */
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="gui_stage-and-target-wrapper_"][class*="gui_show-stage_"] {
+    flex: 0 0 auto;
+    width: var(--tubit-scratch-stage-width, 498px) !important;
+    height: var(--tubit-scratch-stage-height, 600px) !important;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    zoom: var(--tubit-scratch-stage-scale, .6);
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="stage-wrapper_stage-wrapper_"] {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="gui_target-wrapper_"] {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app :is([class*="stage-header_stage-header-wrapper_"], [class*="stage-header_stage-menu-wrapper_"]) {
+    height: calc(44px / var(--tubit-scratch-stage-scale, .6));
+    min-height: calc(44px / var(--tubit-scratch-stage-scale, .6));
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="stage-header_stage-button_"] {
+    width: calc(32px / var(--tubit-scratch-stage-scale, .6));
+    height: calc(32px / var(--tubit-scratch-stage-scale, .6));
+    min-width: calc(32px / var(--tubit-scratch-stage-scale, .6));
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="stage-header_stage-button-icon_"] {
+    width: calc(20px / var(--tubit-scratch-stage-scale, .6));
+    height: calc(20px / var(--tubit-scratch-stage-scale, .6));
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="controls_controls-container_"] > img {
+    width: calc(24px / var(--tubit-scratch-stage-scale, .6));
+    height: calc(24px / var(--tubit-scratch-stage-scale, .6));
+    padding: calc(4px / var(--tubit-scratch-stage-scale, .6));
+    box-sizing: content-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [class*="gui_tab-panel_"] {
+    position: relative;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [data-tubit-scaled-asset] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--tubit-asset-width) !important;
+    height: var(--tubit-asset-height) !important;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    zoom: var(--tubit-asset-scale, 1);
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [data-tubit-scaled-asset] > [class*="asset-panel_detail-area_"] {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [data-tubit-scaled-asset] :is([class*="paint-editor_editor-container_"], [class*="sound-editor_editor-container_"]) {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [data-tubit-asset-kind="sound"] > [class*="asset-panel_detail-area_"]:empty {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace][data-tubit-scratch-mode] #app [data-tubit-asset-kind="sound"] > [class*="asset-panel_detail-area_"]:empty::after {
+    content: '尚未新增音效\A點左下角「選個音效」加入';
+    padding: 20px;
+    color: #566f89;
+    font: calc(14px / var(--tubit-asset-scale, 1))/1.7 system-ui, sans-serif;
+    white-space: pre-line;
+    text-align: center;
+  }
+  /* Keep library and connection dialogs inside a short landscape viewport. */
+  html[data-tubit-mobile][data-tubit-mobile-workspace] [class*="modal_modal-content_"] {
+    max-height: calc(100dvh - 16px);
+    max-width: calc(100vw - 24px);
+    margin-block: 8px;
+    overflow: auto;
+  }
+  html[data-tubit-mobile][data-tubit-mobile-workspace] [class*="connection-modal_body_"] { min-height: 0; }
+  @media (max-width: 740px) {
+    html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_language-menu_"] { display: none; }
+    html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_main-menu_"] > :first-child img { width: 90px; }
+    html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="menu-bar_menu-bar-item_"] { padding-inline: 6px; }
+    html[data-tubit-mobile][data-tubit-mobile-workspace] #app [class*="hardware-header_hardware-header-wrapper_"] { gap: 8px; }
+    .tubit-mobile-panel-controls { padding-left: 8px; }
+  }
+}

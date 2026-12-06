@@ -1,0 +1,33 @@
+{
+  "release": "mobile-20261206",
+  "baseEntrySha256": "336dc8db93147fb71f249dc03bfe9bac6c6a55ccd3875c273af8d025c64df694",
+  "previewSha256": {
+    "mobile-workspace.js": "4a12e2880a3d48f3c2bc161236a57e780bd60e89cbda731abc3e4eede8cf35f2",
+    "mobile-workspace.css": "ea5ef725240540c26af41e7b10322ca373c54521ebc500e61fc9ee4dce832754",
+    "mobile-touch.js": "3aa64decb849fdb34fb199fc5d2b2d8633366b8fb38719d833c63fa0b87e1ebc",
+    "mobile-touch.css": "9fe89dea259488a7f8ffad3356941b71b4a1ff5a098f0741e14cacf6e7add126"
+  },
+  "files": {
+    "index.html": {
+      "sha256": "8c2fec433e785bae4fa156361a18ebfac067f7f354c98dfd0165f322e78dfd89",
+      "bytes": 6686
+    },
+    "web-flasher/mobile-20261206/mobile-workspace.js": {
+      "sha256": "4a12e2880a3d48f3c2bc161236a57e780bd60e89cbda731abc3e4eede8cf35f2",
+      "bytes": 13157
+    },
+    "web-flasher/mobile-20261206/mobile-workspace.css": {
+      "sha256": "ea5ef725240540c26af41e7b10322ca373c54521ebc500e61fc9ee4dce832754",
+      "bytes": 22371
+    },
+    "web-flasher/mobile-20261206/mobile-touch.js": {
+      "sha256": "3aa64decb849fdb34fb199fc5d2b2d8633366b8fb38719d833c63fa0b87e1ebc",
+      "bytes": 10296
+    },
+    "web-flasher/mobile-20261206/mobile-touch.css": {
+      "sha256": "9fe89dea259488a7f8ffad3356941b71b4a1ff5a098f0741e14cacf6e7add126",
+      "bytes": 280
+    }
+  },
+  "validation": "Native-code touch and pinch regression checks; browser mouse smoke; physical-phone confirmation not received before user explicitly authorized deployment."
+}
